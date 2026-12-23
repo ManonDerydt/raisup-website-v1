@@ -50,7 +50,7 @@ select{font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
 .cal span{font-size:15px;font-weight:600}
 .cal button{border:2px solid transparent;background:var(--card);border-radius:12px;min-height:84px;padding:5px 3px;display:flex;flex-direction:column;gap:3px;font-weight:600}
-.cal button.now{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
+.cal button.now b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:3px}
 .cal button[aria-pressed=true]{border-color:var(--ink)}.cal button:disabled{opacity:.35;cursor:default}
 .cal i{font:600 13px/20px "Familjen Grotesk",system-ui,sans-serif;border-radius:6px;display:block;width:100%;letter-spacing:-.02em;overflow:hidden}
 .cal i.s{background:var(--act);color:var(--on)}.cal i.h{box-shadow:inset 0 0 0 2px var(--act)}.cal i.g{background:var(--sp);color:#fff}
@@ -62,7 +62,7 @@ select{font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ctl select{max-width:100%}.ctl label{flex-wrap:wrap}.ctl{display:flex;flex-wrap:wrap;gap:4px 20px}
 .track .in{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px 40px;align-items:start}
-.track .top{margin:0;grid-column:1/-1}
+.track .top{margin:0;grid-column:1/-1;flex-wrap:nowrap;align-items:center}.track .top div{flex:none}
 .arr{border:2px solid var(--ink);background:none;border-radius:22px;min-width:44px;height:44px;font-weight:700}
 .know{background:var(--deep)}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
 .cols div{display:grid;gap:14px;align-content:start}.cols ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
@@ -81,21 +81,63 @@ select{font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--
 #ph{font-size:21px;font-weight:600}#cue{max-width:44ch}
 #pl footer{justify-content:center;padding-bottom:max(18px,env(safe-area-inset-bottom))}
 #pl footer button{min-height:56px;min-width:104px;border-radius:28px}
+/* ---- adaptation aux écrans ---- */
+button,summary,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{text-wrap:balance}
+.ctl{display:grid;gap:8px;max-width:420px}.ctl label{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px}.ctl select{width:100%;text-overflow:ellipsis}
+.go{white-space:nowrap}
+#list{grid-auto-flow:dense}.st:has(details[open]){grid-column:1/-1}
+.bod{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 24px}.bod ol{align-content:start}
+#day{grid-template-columns:minmax(0,1fr)}
+/* séance : l'image prend la place libre, le texte défile si besoin, les boutons restent en bas */
+#pl{overflow:hidden}
+#pl header,#pl footer{width:100%;max-width:1160px;margin:auto}#bar{max-width:none;margin-left:8px}
+.stage{overflow-y:auto;overscroll-behavior:contain;align-items:stretch}
+#shot{position:relative;height:auto;min-height:0}#shot svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+.say{align-content:center}
+#kg{display:grid;grid-template-columns:repeat(2,minmax(0,184px));gap:4px 16px}#kg div{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:4px 6px}
+#kg span{grid-column:1/-1;grid-row:1;font-size:15px;font-weight:600}#kg input{width:100%}#kg p{grid-column:1/-1}
+@media(max-width:900px){.track .in{grid-template-columns:minmax(0,1fr)}#day{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px 12px}#day h3,#day p{grid-column:1/-1}#day label{font-size:17px;line-height:1.2}}
 @media(max-width:700px){
-.hero .in,.track .in,.cols{grid-template-columns:minmax(0,1fr)}
-.txt{padding-block:16px 8px;gap:14px}.pic svg{max-height:380px}
-.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(180px,1fr) auto}.say{gap:6px;padding-bottom:4px}
-#shot svg{max-height:46vh}#clk{font-size:64px}h1#nm{font-size:30px}.go{justify-self:stretch}#pl footer button{flex:1;min-width:0;padding:0 8px}
-.cal{gap:3px}.cal button{min-height:76px;padding:4px 1px;border-radius:10px}.cal i{font-size:13px;letter-spacing:-.05em}nav button{padding:0 14px}
+.hero .in,.cols{grid-template-columns:minmax(0,1fr)}
+nav{display:grid;grid-template-columns:repeat(4,auto);gap:2px}nav button{padding:0 4px}
+.txt{padding-block:18px 8px;gap:14px}.pic svg{max-height:min(380px,60vh)}
+.seg,.ctl{max-width:none}.go{justify-self:stretch}
+.cal{gap:3px}.cal button{min-height:74px;padding:4px 1px;border-radius:10px}.cal i{letter-spacing:-.05em}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sum b{font-size:40px}.sum p{font-size:15px;line-height:1.25}
+#pl footer button{flex:1;min-width:0;padding:0 4px}
 }
-@media(max-width:420px){.bod{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.bod{grid-template-columns:minmax(0,1fr)}.bod .shot svg{max-height:260px}}
+@media(max-width:360px){.band{padding-inline:12px}.track h2{font-size:25px}nav button{font-size:16px}.go{font-size:17px;padding:0 10px}.seg button{font-size:18px}
+.cal{gap:2px}.cal button{border:0;padding:5px 0}.cal button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}.cal i{font-size:12px;letter-spacing:-.06em}
+#pl footer button{font-size:16px}#pl footer{gap:6px}}
+@media(max-width:820px){.go{padding:0 16px}}
+/* séance en hauteur : image au-dessus, texte dessous */
+@media(max-width:700px),(max-width:1100px) and (orientation:portrait){
+.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(110px,1fr) auto}
+.say{gap:6px;width:100%;max-width:640px;margin:auto;padding-bottom:4px}
+}
+@media(max-width:700px){#clk{font-size:64px}h1#nm{font-size:30px}#kg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px) and (max-height:700px){#clk{font-size:46px}h1#nm{font-size:25px}#ph{font-size:18px}#cue{font-size:16px;line-height:1.35}#kg p{font-size:14px;line-height:1.3}#pl header,#pl footer{padding-block:8px}#pl footer button{min-height:48px}.say{gap:3px}}
+/* téléphone couché */
+@media(min-width:501px) and (max-height:500px){
+.stage{grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:minmax(0,1fr);gap:0 28px}
+.say{gap:3px;max-width:none;margin:0;align-content:safe center}#clk{font-size:44px}h1#nm{font-size:25px}#ph{font-size:18px}#cue{font-size:16px;line-height:1.35;max-width:none}#kg p{font-size:14px;line-height:1.3}
+#pl header,#pl footer{padding-block:6px}#pl footer button{min-height:44px}
+.pic svg{max-height:86vh}
+}
+@media(max-width:360px){#kg{column-gap:10px}#kg div{grid-template-columns:40px minmax(0,1fr) 40px;column-gap:4px}#kg button{width:40px}#kg input{font-size:18px;padding:0}}
+/* écrans bas : le compteur passe à droite du titre */
+@media(max-width:700px) and (max-height:700px),(min-width:501px) and (max-height:500px){
+.say{grid-template-columns:minmax(0,1fr) auto;column-gap:12px}.say>*{grid-column:1/-1}.say #nm,.say #ph{grid-column:1}.say #clk{grid-column:2;grid-row:1/3;align-self:center}
+}
 </style></head><body>
 <main id="home">
 <section class="band hero"><div class="in">
 <nav aria-label="Choix du rituel"><button data-m="matin">Matin</button><button data-m="soir">Soir</button><button data-m="sillons">Sillons</button><button data-m="muscu">Muscu</button></nav>
 <div class="txt"><h1 id="ti"></h1><p id="de"></p>
 <div class="seg" id="seg" role="group" aria-label="Durée de la séance"><button data-n="10">10 min</button><button data-n="30">30 min</button><button data-n="60">1 heure</button></div>
-<div class="ctl" id="mc"><label>Matériel <select id="mat"><option value="hal">Haltères</option><option value="sans">Sans matériel</option></select></label><label>Séance <select id="sea"></select></label><label id="ll">Charge <select id="load"><option value="lou">Lourd, 6 à 8 répétitions</option><option value="deb">Apprendre, 10 à 12 répétitions</option></select></label><label id="lr">Rythme <select id="lvl"><option value="30">Doux, 30 s d’effort</option><option value="40">Moyen, 40 s d’effort</option><option value="45">Soutenu, 45 s d’effort</option></select></label></div>
+<div class="ctl" id="mc"><label>Matériel <select id="mat"><option value="hal">Haltères</option><option value="sans">Sans matériel</option></select></label><label>Séance <select id="sea"></select></label><label id="ll">Charge <select id="load"><option value="lou">Lourd, 6 à 8 reps</option><option value="deb">Apprendre, 10 à 12 reps</option></select></label><label id="lr">Rythme <select id="lvl"><option value="30">Doux, 30 s d’effort</option><option value="40">Moyen, 40 s d’effort</option><option value="45">Soutenu, 45 s d’effort</option></select></label></div>
 <button class="go" id="go"></button>
 <div class="opts"><label><input type="checkbox" id="snd">Sons</label><label><input type="checkbox" id="voi">Guidage vocal</label></div>
 </div><div class="pic" id="hero"></div></div></section>
@@ -108,9 +150,9 @@ select{font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--
 <p>Soulever lourd est le meilleur moyen de garder, voire de construire du muscle pendant que vous mincissez : à poids égal, la silhouette est plus ferme. Mais la charge ne fait pas maigrir à elle seule. La graisse part quand vous mangez un peu moins que ce que vous dépensez, avec assez de protéines.</p><p>La balance peut stagner alors que la taille diminue : suivez aussi votre tour de taille et vos charges.</p>
 <p>L’OMS conseille 150 à 300 minutes d’activité modérée par semaine, et du renforcement au moins 2 jours. La marche complète bien la muscu.</p></div>
 <div><h2>S’entraîner tous les jours</h2>
-<ul><li>Avec haltères : jambes, haut du corps, dos et fessiers, épaules et bras, puis gainage. Chaque jour, l’application propose la séance suivante. Prenez 1 ou 2 jours de « Récupération douce » par semaine : c’est pendant le repos que le muscle se renforce.</li><li>Le matin, faites le vacuum d’abord, à jeun, puis la muscu.</li><li>« Lourd » veut dire lourd pour vous : terminez chaque série en sentant qu’il vous restait 1 ou 2 répétitions propres. Si le dos s’arrondit ou si vous donnez de l’élan, allégez.</li><li>Vous débutez ? Passez deux à trois semaines sur « Apprendre » avant « Lourd ».</li><li>Expirez en soulevant, sans bloquer la respiration. Tapis et chaise stable à portée de main.</li><li>Une douleur vive, un malaise ou une gêne dans la poitrine : arrêtez. En cas de grossesse, de problème cardiaque ou articulaire, ou après une longue pause, demandez d’abord un avis médical.</li></ul></div>
+<ul><li>Avec haltères : jambes, haut du corps, dos et fessiers, épaules et bras, puis gainage. Chaque jour, l’application propose la séance suivante. Prenez 1 ou 2 jours de « Récupération douce » par semaine : c’est pendant le repos que le muscle se renforce.</li><li>Le matin, faites le vacuum d’abord, à jeun, puis la muscu.</li><li>« Lourd » veut dire lourd pour vous : terminez chaque série en sentant qu’il vous restait 1 ou 2 répétitions propres. Si le dos s’arrondit ou si vous donnez de l’élan, allégez.</li><li>Vous débutez ? Passez deux à trois semaines sur « Apprendre » avant « Lourd ».</li><li>Expirez en soulevant, sans bloquer la respiration. Tapis et chaise stable à portée de main.</li><li>Une douleur vive, un malaise ou une gêne dans la poitrine : arrêtez. En cas de grossesse, de problème cardiaque ou articulaire, ou après une longue pause, demandez d’abord un avis médical.</li></ul></div>
 <div><h2>Vos sillons : à quoi s’attendre</h2>
-<p>Le massage détend les muscles du sourire et aide à dégonfler le visage. L’effet « repassé » se voit surtout juste après la séance, puis s’estompe. Il n’efface pas un sillon installé, qui tient aussi à la structure du visage et à la perte de volume des joues.</p>
+<p>Le massage détend les muscles du sourire et aide à dégonfler le visage. L’effet « repassé » se voit surtout juste après la séance, puis s’estompe. Il n’efface pas un sillon installé, qui tient aussi à la structure du visage et à la perte de volume des joues.</p>
 <p>La gym faciale a un début de preuve : dans une petite étude publiée en 2018 dans JAMA Dermatology, 16 femmes ont suivi 20 semaines d’exercices, 30 minutes par séance, et leurs joues ont été jugées un peu plus pleines. Il n’y avait pas de groupe témoin.</p>
 <p>Pour ralentir leur évolution, le plus solide reste la protection solaire chaque matin et l’absence de tabac.</p></div>
 <div><h2>Avant de commencer</h2>
@@ -311,14 +353,14 @@ const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth
 const dur=id=>EX[id].vac?3*(20+S.prefs.hold):EX[id].d,fmt=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+pad(s%60):'');
 const act=()=>M==='muscu'?plan():RI[M].l.filter(i=>!S.prefs.off[M+i]).map(i=>({i,w:dur(i),r:6,k:''}));
 function draw(){
- const gym=M==='muscu',X=SE[sea=avail().includes(sea)?sea:rot()],{hv,a:wa,b,rd,mar:wm,z:cz}=shape(),r=gym?{t:X[0],d:X[2]+(hv?`. ${rd} séries par exercice, ${S.prefs.load==='lou'?'presque 2 minutes':'75 secondes'} de repos entre les séries.${[1,2,3].every(i=>{const n=new Date();return S.days[key(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i))]?.muscu>0})?' Vous enchaînez 3 jours : la « Récupération douce » est aussi un bon choix.':''}`:'. Échauffement et étirements compris.'),l:[...new Set([...X[1].slice(0,b),...WU.slice(0,wa),...CO.slice(0,cz),...(wm?['mar']:[])])],h:X[1][0]}:RI[M],a=act(),open=[...document.querySelectorAll('.st details[open]')].map(x=>x.parentNode.dataset.i);
+ const gym=M==='muscu',X=SE[sea=avail().includes(sea)?sea:rot()],{hv,a:wa,b,rd,mar:wm,z:cz}=shape(),r=gym?{t:X[0],d:X[2]+(hv?`. ${rd} séries par exercice, ${S.prefs.load==='lou'?'presque 2 minutes':'75 secondes'} de repos entre les séries.${[1,2,3].every(i=>{const n=new Date();return S.days[key(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i))]?.muscu>0})?' Vous enchaînez 3 jours : la « Récupération douce » est aussi un bon choix.':''}`:'. Échauffement et étirements compris.'),l:[...new Set([...X[1].slice(0,b),...WU.slice(0,wa),...CO.slice(0,cz),...(wm?['mar']:[])])],h:X[1][0]}:RI[M],a=act(),open=[...document.querySelectorAll('.st details[open]')].map(x=>x.parentNode.dataset.i);
  document.documentElement.dataset.m=M==='sillons'?'matin':M;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===M));
  $('ti').textContent=r.t;$('de').textContent=r.d;
  $('go').textContent=a.length?`Commencer, ${gym&&hv?'environ ':''}${Math.round(a.reduce((x,i)=>x+i.w+i.r,0)/60)} min`:'Choisissez un geste';$('go').disabled=!a.length;
  $('snd').checked=S.prefs.snd;$('voi').checked=S.prefs.voi;$('hold').value=S.prefs.hold;$('hl').hidden=!r.l.includes('vac');$('seg').hidden=$('mc').hidden=!gym;$('lvl').value=S.prefs.lvl;$('mat').value=S.prefs.mat;$('load').value=S.prefs.load;$('ll').hidden=!hv;$('lr').hidden=!!hv;
  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===S.prefs.min));
- $('sea').innerHTML=avail().map(k=>`<option value="${k}">${SE[k][0]}${k===rot()?' (conseillée)':''}</option>`).join('');$('sea').value=sea;
+ $('sea').innerHTML=avail().map(k=>`<option value="${k}">${SE[k][0]}</option>`).join('');$('sea').value=sea;
  for(const s of scenes)if(s!==sc)scenes.delete(s);
  scene($('hero'),r.h);
  $('list').innerHTML=r.l.map(i=>{const e=EX[i],off=S.prefs.off[M+i];return `<article class="st${off?' off':''}" data-i="${i}"><details><summary><span class="mi"></span><span><h3>${e.n}</h3><small>${gym?(X[1].slice(0,b).includes(i)?hv?`${rd} × ${EX[i].sec?'40 s':RG().join(' à ')}${EX[i].kg?`, ${advise(i).k} kg ${EX[i].u}`:''}`:`${S.prefs.lvl} s d’effort${rd>1?`, ${rd} tours`:''}`:WU.includes(i)?'Échauffement':'Étirement'):(e.vac?'3 cycles, ':'')+fmt(dur(i))}</small></span></summary><div class="bod"><div class="shot"></div><ol>${e.s.map(x=>`<li>${x}</li>`).join('')}</ol>${e.w?`<p><b>${e.w}</b></p>`:''}${e.kg?`<p>${hist(i).length>1?'Vos charges : '+hist(i).slice(-6).map(l=>Math.max(...l.map(x=>+x[0]||0))).join(' → ')+' kg. ':''}${advise(i).t}</p>`:''}</div></details><label class="ck"><input type="checkbox" id="c-${i}" aria-label="Inclure ${e.n}" ${off?'':'checked'}></label></article>`}).join('');
@@ -333,9 +375,9 @@ function cal(){
  SD??=key(n);let cs=0,cg=0,mn=0;
  const t=m0.toLocaleDateString('fr-FR',{month:'long',year:'numeric'});$('wt').textContent=t[0].toUpperCase()+t.slice(1);$('wn').disabled=!W;$('wn').style.opacity=W?1:.3;
  $('cal').innerHTML=['lun','mar','mer','jeu','ven','sam','dim'].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(lead)+[...Array(N)].map((_,i)=>{const d=new Date(y,mo,i+1),k=key(d),a=on(k,'matin'),b=on(k,'soir'),c=on(k,'sillons'),g=on(k,'muscu');if(a||b||c)cs++;if(g){cg++;mn+=+S.days[k].min||0}
-  return `<button data-d="${k}" class="${k===key(n)?'now':''}" aria-pressed="${k===SD}" ${d>n?'disabled':''} aria-label="${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}, ${a&&b?'soins complets':a||b||c?'soins en partie':'pas de soin'}, ${g?'muscu faite':'pas de muscu'}">${i+1}${a||b||c?`<i class="${a&&b?'s':'h'}">Soin</i>`:''}${g?'<i class="g">Muscu</i>':''}</button>`}).join('');
+  return `<button data-d="${k}" class="${k===key(n)?'now':''}" aria-pressed="${k===SD}" ${d>n?'disabled':''} aria-label="${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}, ${a&&b?'soins complets':a||b||c?'soins en partie':'pas de soin'}, ${g?'muscu faite':'pas de muscu'}"><b>${i+1}</b>${a||b||c?`<i class="${a&&b?'s':'h'}">Soin</i>`:''}${g?'<i class="g">Muscu</i>':''}</button>`}).join('');
  const sd=new Date(...SD.split('-').map((v,i)=>i===1?v-1:+v)),dt=sd.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
- $('day').innerHTML=`<h3>${dt[0].toUpperCase()+dt.slice(1)}</h3>`+[['matin','Rituel du matin'],['soir','Rituel du soir'],['sillons','Sillons'],['muscu','Muscu'+(on(SD,'muscu')&&S.days[SD].min?', '+(+S.days[SD].min)+' min':'')]].map(([k,l])=>`<label><input type="checkbox" id="d-${k}" data-k="${k}" ${on(SD,k)?'checked':''}>${l}</label>`).join('')+'<p class="note">« Soin » plein : matin et soir faits. En contour : une partie seulement.</p>';
+ $('day').innerHTML=`<h3>${dt[0].toUpperCase()+dt.slice(1)}</h3>`+[['matin','Rituel du matin'],['soir','Rituel du soir'],['sillons','Sillons'],['muscu','Muscu'+(on(SD,'muscu')&&S.days[SD].min?', '+(+S.days[SD].min)+' min':'')]].map(([k,l])=>`<label><input type="checkbox" id="d-${k}" data-k="${k}" ${on(SD,k)?'checked':''}>${l}</label>`).join('')+'<p class="note">« Soin » plein : matin et soir faits. En contour : une partie seulement.</p>';
  $('sum').innerHTML=[[cs,cs>1?'jours avec soin':'jour avec soin'],[cg,cg>1?'jours de muscu':'jour de muscu'],[mn,'minutes de muscu']].map(([a,b])=>`<p><b>${a}</b>${b}</p>`).join('');
 }
 const mark=(d,m,on)=>{S.days[d]={...S.days[d],[m]:on?Date.now():-Date.now()};if(typeof on==='number'&&P?.sea)S.days[d].sea=P.sea;if(m==='muscu')S.days[d].min=on?(typeof on==='number'?on:S.prefs.min):0;save(d);cal()};
