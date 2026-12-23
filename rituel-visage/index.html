@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Rituel visage</title>
-<meta name="claude:search" content="Application bien-être en français : rituels guidés matin et soir de massage du visage et de stomach vacuum, un programme court pour les sillons nasogéniens, et des séances de muscu de 10, 30 ou 60 minutes avec haltères (séries, repos, suivi des charges) ou sans matériel. On suit des gestes animés avec minuteur, sons et voix, et un calendrier mensuel montre les soins et la muscu faits. Fond corail, prune ou framboise. Aussi : yoga du visage, automassage, routine beauté.">
+<meta name="claude:search" content="Application bien-être en français : rituels guidés matin et soir de massage du visage et de stomach vacuum, un programme court pour les sillons nasogéniens, et des séances de muscu de 10, 30 ou 60 minutes avec haltères (séries, repos, suivi des charges) ou sans matériel. On suit des gestes animés avec minuteur, sons et voix, et un calendrier mensuel montre les soins et la muscu faits. L’onglet Suivi compare des photos datées avec des notes de l’IA et trace poids et mesures. Fond corail, prune ou framboise. Aussi : yoga du visage, automassage, routine beauté.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
 <style>
@@ -81,6 +81,35 @@ select{font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--
 #ph{font-size:21px;font-weight:600}#cue{max-width:44ch}
 #pl footer{justify-content:center;padding-bottom:max(18px,env(safe-area-inset-bottom))}
 #pl footer button{min-height:56px;min-width:104px;border-radius:28px}
+/* ---- suivi photo et mesures ---- */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 40px;align-items:start}
+#zone{max-width:420px;grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0 12px}#zone button{min-height:52px}
+#poses{display:flex;gap:10px;overflow-x:auto;padding:4px 4px 12px;margin:0 -4px}
+#poses button{flex:none;width:108px;border:3px solid transparent;background:var(--card);border-radius:18px;padding:0 0 8px;overflow:hidden;font-weight:600;font-size:15px;line-height:1.2}
+#poses button[aria-pressed=true]{border-color:var(--act)}#poses button{display:block;vertical-align:top;align-self:flex-start}#poses svg{display:block;width:100%;height:112px;background:var(--halo);margin-bottom:6px}
+.guide{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 32px;background:var(--card);border-radius:24px;overflow:hidden;align-items:center}
+.guide>svg{width:100%;height:100%;max-height:420px;background:var(--halo);display:block}.guide>div{padding:22px 22px 22px 0;display:grid;gap:14px}
+.guide ol{margin:0;padding-left:1.2em;display:grid;gap:6px}.btns{display:flex;flex-wrap:wrap;gap:10px}
+.x2{border:2px solid var(--ink);background:none;min-height:52px;padding:0 20px;border-radius:26px;font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pair figure{margin:0;display:grid;gap:8px;align-content:start}
+.pair img,.pair .no{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:var(--card);display:grid;place-items:center;text-align:center;padding:0}.pair .no{padding:14px}
+.pair select{width:100%}
+#ia{background:var(--card);border-radius:24px;padding:22px;display:grid;gap:14px}
+#ia ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}#ia li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}
+#ia li>i{font:700 18px/32px system-ui;text-align:center;width:32px;height:32px;border-radius:16px;background:var(--ink);color:var(--card)}
+#mf{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;align-items:end}
+#mf label{display:grid;gap:4px;min-height:0;font-size:15px;font-weight:600;cursor:auto}
+#mf input,#cam input{font:600 18px "Familjen Grotesk",system-ui,sans-serif;width:100%;height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:inherit;padding:0 10px}
+#tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px 20px}#tiles b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.02em}#tiles small{font-size:15px}
+#ch{position:relative}#ch svg{display:block;width:100%;height:240px;touch-action:pan-y}#ch text{fill:var(--ink);font:14px "Familjen Grotesk",system-ui,sans-serif}
+#tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:4px 10px;font-size:15px;font-weight:600;white-space:nowrap;transform:translateX(-50%)}
+#mt table{border-collapse:collapse;width:100%}#mt td,#mt th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--halo)}#mt summary{min-height:44px;display:flex;align-items:center;font-weight:600;text-decoration:underline}
+#cam{position:fixed;inset:0;z-index:10;background:#1b0716;color:#ffe9dc;display:grid;grid-template-rows:auto minmax(0,1fr) auto;--ink:#ffe9dc;--card:#4f1d40;--act:#ff9d84;--on:#35102b}
+#cam header,#cam footer{padding:10px max(4vw,14px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}#cam header{justify-content:space-between;flex-wrap:nowrap}
+#view{position:relative;height:100%;max-width:100%;aspect-ratio:3/4;margin:auto;overflow:hidden;border-radius:18px;background:#000}#mid{display:grid;place-items:center;min-height:0;overflow:hidden;container-type:size}
+#view{width:min(100cqw,75cqh);height:auto}#view>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#gh{opacity:.3}
+#cnt{display:grid;place-items:center;font-size:140px;font-weight:700;text-shadow:0 2px 18px #000}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}.guide{grid-template-columns:minmax(0,1fr);gap:0}.guide>svg{height:230px}.guide>div{padding:18px}.guide .btns>*{flex:1 1 100%}#ia{padding:18px}}
 /* ---- adaptation aux écrans ---- */
 button,summary,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{text-wrap:balance}
@@ -100,7 +129,7 @@ h1,h2,h3{text-wrap:balance}
 @media(max-width:900px){.track .in{grid-template-columns:minmax(0,1fr)}#day{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px 12px}#day h3,#day p{grid-column:1/-1}#day label{font-size:17px;line-height:1.2}}
 @media(max-width:700px){
 .hero .in,.cols{grid-template-columns:minmax(0,1fr)}
-nav{display:grid;grid-template-columns:repeat(4,auto);gap:2px}nav button{padding:0 4px}
+nav{display:grid;grid-template-columns:repeat(5,auto);gap:2px}nav button{padding:0 4px}
 .txt{padding-block:18px 8px;gap:14px}.pic svg{max-height:min(380px,60vh)}
 .seg,.ctl{max-width:none}.go{justify-self:stretch}
 .cal{gap:3px}.cal button{min-height:74px;padding:4px 1px;border-radius:10px}.cal i{letter-spacing:-.05em}
@@ -108,7 +137,7 @@ nav{display:grid;grid-template-columns:repeat(4,auto);gap:2px}nav button{padding
 #pl footer button{flex:1;min-width:0;padding:0 4px}
 }
 @media(max-width:420px){.bod{grid-template-columns:minmax(0,1fr)}.bod .shot svg{max-height:260px}}
-@media(max-width:360px){.band{padding-inline:12px}.track h2{font-size:25px}nav button{font-size:16px}.go{font-size:17px;padding:0 10px}.seg button{font-size:18px}
+@media(max-width:360px){.band{padding-inline:12px}.track h2{font-size:25px}nav button{font-size:15px;padding:0 2px}.go{font-size:17px;padding:0 10px}.seg button{font-size:18px}
 .cal{gap:2px}.cal button{border:0;padding:5px 0}.cal button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}.cal i{font-size:12px;letter-spacing:-.06em}
 #pl footer button{font-size:16px}#pl footer{gap:6px}}
 @media(max-width:820px){.go{padding:0 16px}}
@@ -134,18 +163,25 @@ nav{display:grid;grid-template-columns:repeat(4,auto);gap:2px}nav button{padding
 </style></head><body>
 <main id="home">
 <section class="band hero"><div class="in">
-<nav aria-label="Choix du rituel"><button data-m="matin">Matin</button><button data-m="soir">Soir</button><button data-m="sillons">Sillons</button><button data-m="muscu">Muscu</button></nav>
+<nav aria-label="Choix du rituel"><button data-m="matin">Matin</button><button data-m="soir">Soir</button><button data-m="sillons">Sillons</button><button data-m="muscu">Muscu</button><button data-m="suivi">Suivi</button></nav>
 <div class="txt"><h1 id="ti"></h1><p id="de"></p>
 <div class="seg" id="seg" role="group" aria-label="Durée de la séance"><button data-n="10">10 min</button><button data-n="30">30 min</button><button data-n="60">1 heure</button></div>
 <div class="ctl" id="mc"><label>Matériel <select id="mat"><option value="hal">Haltères</option><option value="sans">Sans matériel</option></select></label><label>Séance <select id="sea"></select></label><label id="ll">Charge <select id="load"><option value="lou">Lourd, 6 à 8 reps</option><option value="deb">Apprendre, 10 à 12 reps</option></select></label><label id="lw" class="chk"><input type="checkbox" id="warm">Ajouter échauffement et étirements</label><label id="lr">Rythme <select id="lvl"><option value="30">Doux, 30 s d’effort</option><option value="40">Moyen, 40 s d’effort</option><option value="45">Soutenu, 45 s d’effort</option></select></label></div>
 <button class="go" id="go"></button>
 <div class="opts"><label><input type="checkbox" id="snd">Sons</label><label><input type="checkbox" id="voi">Guidage vocal</label></div>
 </div><div class="pic" id="hero"></div></div></section>
-<section class="band steps"><div class="in"><div class="top"><h2>Les gestes</h2><label id="hl">Apnée du vacuum <select id="hold"><option value="5">5 s, débuter</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select></label></div><div id="list"></div></div></section>
+<div id="sv" hidden><section class="band" style="padding-top:18px"><div class="in"><h1>Votre évolution</h1><p id="when" style="margin-top:10px;max-width:60ch"></p>
+<div class="seg" id="zone" role="group" aria-label="Zone"><button data-z="visage">Visage</button><button data-z="corps">Corps</button></div>
+<div id="poses" role="group" aria-label="Pose"></div><div class="guide" id="guide"></div><input type="file" id="file" accept="image/*" hidden></div></section>
+<section class="band steps"><div class="in duo"><div><h2 id="ct" style="margin-bottom:16px"></h2><div class="pair"><figure><select id="pa" aria-label="Photo de départ"></select><div id="ia1"></div></figure><figure><select id="pb" aria-label="Photo à comparer"></select><div id="ia2"></div></figure></div><div class="btns" style="margin-top:12px"><button class="x2" id="del">Supprimer la photo de droite</button></div></div>
+<div id="ia" aria-live="polite"></div></div></section>
+<section class="band"><div class="in duo"><div style="display:grid;gap:18px"><h2>Vos mesures</h2><div id="mf"></div><div class="btns"><button class="go" id="ms">Enregistrer</button></div><p class="note" id="mm" aria-live="polite">Remplissez seulement ce que vous voulez suivre. Pesez-vous le matin, à jeun, dans les mêmes conditions.</p></div>
+<div style="display:grid;gap:18px"><div id="tiles"></div><label id="cl">Courbe <select id="cs"></select></label><div id="ch"></div><div id="mt"></div></div></div></section></div>
+<section class="band steps" id="gst"><div class="in"><div class="top"><h2>Les gestes</h2><label id="hl">Apnée du vacuum <select id="hold"><option value="5">5 s, débuter</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select></label></div><div id="list"></div></div></section>
 <section class="band track"><div class="in"><div class="top"><h2 id="wt"></h2><div><button class="arr" id="wp" aria-label="Mois précédent">←</button> <button class="arr" id="wn" aria-label="Mois suivant">→</button></div></div>
 <div class="cal" id="cal"></div><div id="day"></div><div class="sum" id="sum"></div>
 <p class="note" id="sync"></p></div></section>
-<section class="band know"><div class="in cols">
+<section class="band know" id="know"><div class="in cols">
 <div><h2>Muscu et perte de poids</h2>
 <p>Soulever lourd est le meilleur moyen de garder, voire de construire du muscle pendant que vous mincissez : à poids égal, la silhouette est plus ferme. Mais la charge ne fait pas maigrir à elle seule. La graisse part quand vous mangez un peu moins que ce que vous dépensez, avec assez de protéines.</p><p>La balance peut stagner alors que la taille diminue : suivez aussi votre tour de taille et vos charges.</p>
 <p>L’OMS conseille 150 à 300 minutes d’activité modérée par semaine, et du renforcement au moins 2 jours. La marche complète bien la muscu.</p></div>
@@ -159,6 +195,9 @@ nav{display:grid;grid-template-columns:repeat(4,auto);gap:2px}nav button{padding
 <h3>Massage</h3><ul><li>Mains propres et quelques gouttes d’huile ou de crème : la peau ne doit jamais tirer.</li><li>Pression légère, surtout sur le cou, un côté à la fois.</li><li>Pas de massage sur une peau irritée, infectée ou en poussée d’acné, ni après des injections ou une intervention sans l’accord du praticien.</li></ul>
 <h3>Stomach vacuum</h3><ul><li>À jeun le matin ; le soir, au moins 3 heures après le repas.</li><li>À éviter enceinte, après un accouchement ou une opération récente, ou en cas d’hypertension, de maladie cardiaque, de hernie, de glaucome ou d’ulcère, sauf avis médical favorable.</li><li>Vertige, douleur ou malaise : relâchez, respirez, arrêtez la séance.</li><li>Il fait travailler le muscle transverse, mais ne fait pas perdre de graisse.</li></ul></div>
 </div></section></main>
+<div id="cam" role="dialog" aria-modal="true" aria-label="Prendre une photo" hidden><header><button class="x" id="cx">Fermer</button><span id="cn"></span><button class="x" id="cf">Retourner</button></header>
+<div id="mid"><div id="view"><video id="vid" playsinline muted></video><img id="shotp" alt="Votre nouvelle photo" hidden><img id="gh" alt="" hidden><svg id="gd" viewBox="0 0 300 400" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="8 7"></svg><div id="cnt"></div></div></div>
+<footer><label id="cgl"><input type="checkbox" id="cg" style="width:24px;height:24px" checked>Calque de la dernière photo</label><label id="cdl">Date <input type="date" id="cd"></label><button class="go" id="cs1">Photo</button><button class="x2" id="cr">Reprendre</button><p id="ce" style="flex-basis:100%;text-align:center" aria-live="polite"></p></footer></div>
 <div id="pl" role="dialog" aria-modal="true" aria-label="Séance guidée" hidden><header><button class="x" id="quit">Quitter</button><div id="bar"></div></header>
 <div class="stage"><div id="shot"></div><div class="say"><h1 id="nm"></h1><p id="ph" aria-live="polite"></p><div id="clk"></div><div id="kg" hidden><div><button data-s="k-1" aria-label="Moins 1 kilo">−</button><input id="kgv" type="number" inputmode="decimal" min="0" max="300" step="0.5" aria-label="Poids en kilos"><button data-s="k1" aria-label="Plus 1 kilo">+</button><span id="kgu"></span></div><div id="rpb"><button data-s="r-1" aria-label="Une répétition de moins">−</button><input id="rpv" type="number" inputmode="numeric" min="0" max="50" aria-label="Répétitions faites"><button data-s="r1" aria-label="Une répétition de plus">+</button><span>reps</span></div><p id="kgt"></p></div><p id="cue"></p></div></div>
 <footer><button class="x" id="prev">Précédent</button><button class="go" id="pause">Pause</button><button class="x" id="next">Suivant</button></footer></div>
@@ -259,11 +298,11 @@ matin:{t:'Réveiller le visage',d:'Le vacuum à jeun, puis un massage qui draine
 soir:{t:'Relâcher la journée',d:'Un vacuum loin du repas, puis des gestes lents pour la mâchoire, les sillons et les tempes, sur peau démaquillée.',l:['vac','cou','mac','pin','lis','gon','fro','tem'],h:'pin'},
 sillons:{t:'Cinq minutes pour les sillons',d:'Uniquement les gestes utiles autour du nez et de la bouche, à faire en plus ou les jours pressés.',l:['cou','cer','pin','lis','jou'],h:'cer'}};
 /* ---------- état et sauvegarde ---------- */
-let S={days:{},prefs:{ts:0,off:{},min:10,lvl:30,mat:'hal',load:'lou',warm:false,hold:5,snd:true,voi:false}};
-try{const o=JSON.parse(localStorage.getItem('rituel'));if(o?.days)S={days:o.days,prefs:{...S.prefs,...o.prefs}}}catch{}
-let col=null,first=true;const queue={};
+let S={days:{},me:{},prefs:{ts:0,off:{},min:10,lvl:30,mat:'hal',load:'lou',warm:false,hold:5,snd:true,voi:false}};
+try{const o=JSON.parse(localStorage.getItem('rituel'));if(o?.days)S={days:o.days,me:o.me||{},prefs:{...S.prefs,...o.prefs}}}catch{}
+const SV={ph:[],ia:{},ok:false,z:'visage',p:'face',a:null,b:null,busy:false,err:''};let col=null,first=true;const queue={};
 const local=()=>{try{localStorage.setItem('rituel',JSON.stringify(S))}catch{}};
-const push=id=>{if(!col||first)return;queue[id]=(queue[id]||Promise.resolve()).then(()=>col.doc(id).set(id==='prefs'?S.prefs:S.days[id])).then(()=>msg(1),()=>msg(0))};
+const push=id=>{if(!col||first)return;queue[id]=(queue[id]||Promise.resolve()).then(()=>col.doc(id).set(id==='prefs'?S.prefs:id.startsWith('me-')?S.me[id.slice(3)]:S.days[id])).then(()=>msg(1),()=>msg(0))};
 const msg=ok=>$('sync').textContent='Une séance terminée se coche seule. Touchez un jour pour voir le détail ou corriger. '+(ok?'Suivi enregistré dans votre compte.':'Suivi gardé sur cet appareil seulement pour l’instant.');
 const save=id=>{local();push(id)};
 const pref=()=>{S.prefs.ts=Date.now();save('prefs')};
@@ -272,12 +311,14 @@ const pref=()=>{S.prefs.ts=Date.now();save('prefs')};
  col=db.collection('data/users/'+id);
  col.onSnapshot(q=>{
   if(q.metadata?.fromCache)return;
-  const seen={};
+  const seen={};SV.ph=[];SV.ia={};SV.ok=true;
   q.docs.forEach(d=>{const v=d.data();
    if(d.id==='prefs'){seen.prefs=v.ts;if(v.ts>S.prefs.ts)S.prefs={...S.prefs,...v,off:{...v.off}}}
+   else if(d.id.startsWith('ph-'))SV.ph.push({id:d.id,...v});else if(d.id.startsWith('ia-'))SV.ia[d.id]=v;
+   else if(d.id.startsWith('me-')){const k=d.id.slice(3);seen[d.id]=v.ts;if(v.ts>(S.me[k]?.ts||0))S.me[k]=v}
    else if(/^\d{4}-\d\d-\d\d$/.test(d.id)){seen[d.id]=v;const m=S.days[d.id]={...S.days[d.id]};for(const k of KS)if(Math.abs(v[k]||0)>Math.abs(m[k]||0)){m[k]=v[k];if(k==='muscu'){m.min=v.min||0;if(v.sea)m.sea=v.sea}}if((v.st||0)>(m.st||0)){m.st=v.st;m.sets=v.sets;if(v.sea)m.sea=v.sea}}});
   local();
-  if(first){first=false;for(const k in S.days)if(KS.some(m=>(S.days[k][m]||0)!==(seen[k]?.[m]||0))||(S.days[k].st||0)!==(seen[k]?.st||0))push(k);if(S.prefs.ts>(seen.prefs||0))push('prefs')}
+  if(first){first=false;for(const k in S.days)if(KS.some(m=>(S.days[k][m]||0)!==(seen[k]?.[m]||0))||(S.days[k].st||0)!==(seen[k]?.st||0))push(k);for(const k in S.me)if(S.me[k].ts>(seen['me-'+k]||0))push('me-'+k);if(S.prefs.ts>(seen.prefs||0))push('prefs')}
   msg(1);if(!P){if(!seaSet)sea=null;draw()}else cal();
  },()=>msg(0));
 }catch{msg(0)}})();
@@ -353,6 +394,8 @@ const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth
 const dur=id=>EX[id].vac?3*(20+S.prefs.hold):EX[id].d,fmt=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+pad(s%60):'');
 const act=()=>M==='muscu'?plan():RI[M].l.filter(i=>!S.prefs.off[M+i]).map(i=>({i,w:dur(i),r:6,k:''}));
 function draw(){
+ const sv=M==='suivi';$('sv').hidden=!sv;$('gst').hidden=$('know').hidden=sv;document.querySelector('.hero .txt').hidden=$('hero').hidden=sv;
+ if(sv){document.documentElement.dataset.m='soir';document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===M));scenes.clear();cal();return suivi()}
  const gym=M==='muscu',X=SE[sea=avail().includes(sea)?sea:rot()],{hv,a:wa,b,rd,mar:wm,z:cz}=shape(),r=gym?{t:X[0],d:X[2]+(hv?`. ${rd} séries par exercice, ${S.prefs.load==='lou'?'presque 2 minutes':'75 secondes'} de repos entre les séries.${S.prefs.warm?'':' Échauffez-vous de votre côté avant de charger.'}${[1,2,3].every(i=>{const n=new Date();return S.days[key(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i))]?.muscu>0})?' Vous enchaînez 3 jours : la « Récupération douce » est aussi un bon choix.':''}`:'. Échauffement et étirements compris.'),l:[...new Set([...X[1].slice(0,b),...WU.slice(0,wa),...CO.slice(0,cz),...(wm?['mar']:[])])],h:X[1][0]}:RI[M],a=act(),open=[...document.querySelectorAll('.st details[open]')].map(x=>x.parentNode.dataset.i);
  document.documentElement.dataset.m=M==='sillons'?'matin':M;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===M));
@@ -390,6 +433,154 @@ document.querySelector('nav').onclick=ev=>{const m=ev.target.dataset.m;if(m){M=m
 $('snd').onchange=ev=>{S.prefs.snd=ev.target.checked;pref()};
 $('voi').onchange=ev=>{S.prefs.voi=ev.target.checked;pref();if(S.prefs.voi)say('Je vous guiderai à voix haute.');else hush()};
 $('hold').onchange=ev=>{S.prefs.hold=+ev.target.value;pref();draw()};
+
+/* ---------- suivi : poses, photos, IA, mesures ---------- */
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),dl=(k,o={day:'numeric',month:'long',year:'numeric'})=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('fr-FR',o)},dnum=k=>{const [y,m,d]=k.split('-').map(Number);return Date.UTC(y,m-1,d)/864e5};
+const fi=FACE.indexOf('<g fill="none" stroke="#5a1a33" stroke-width="5"'),HEAD=FACE.slice(0,fi),FEAT=FACE.slice(fi).replace(/<path d="M140 217c[^>]*>/,'')+'<g fill="#fff"><ellipse cx="158" cy="216" rx="17" ry="9"/><ellipse cx="242" cy="216" rx="17" ry="9"/></g><g fill="#43102a"><circle cx="158" cy="216" r="8"/><circle cx="242" cy="216" r="8"/></g>',mi=FEAT.indexOf('<path d="M172 319c10-8'),SMILE=FEAT.replace(/<path d="M172 319c10-8[^>]*><path d="M172 319c18[^>]*>/,'<path d="M160 308c24 8 56 8 80 0-6 36-74 36-80 0Z" fill="#c8405a"/><path d="M168 313c20 5 44 5 64 0-6 14-58 14-64 0Z" fill="#fff"/>');
+const PROF=`<path d="M176 70C260 40 330 100 318 210c-4 60 6 90 14 140H232Z" fill="#5a1a33"/><path d="M206 330l6 82c-30 24-70 30-92 88h240c-4-44-30-62-70-84l-4-120Z" fill="#eeb795"/><path d="M196 84c-46 10-62 50-60 92 0 20-8 36-20 56-3 8 4 12 14 13 1 8-6 14-5 21 1 5 5 6 5 10-6 6-3 14 0 20 2 26 16 38 44 36l40-8 50-60V120Z" fill="#f8cdb0"/><path d="M180 78c70-30 130 30 122 130-20 4-40-10-46-34-30-10-60-40-76-96Z" fill="#5a1a33"/><path d="M262 206c16-8 24 8 18 24-4 12-12 18-20 16Z" fill="#e5a682"/><path d="M144 186c10-8 22-8 32-3" fill="none" stroke="#5a1a33" stroke-width="5" stroke-linecap="round"/><path d="M146 212c8-10 20-10 26-3-6 10-18 12-26 3Z" fill="#fff"/><circle cx="154" cy="210" r="6" fill="#43102a"/><path d="M128 268c10-3 22 0 28 7-8 10-18 12-26 8Z" fill="#c8405a"/><path d="M146 244c12 4 20 14 20 26" fill="none" stroke="#d9936f" stroke-width="3" stroke-linecap="round"/><path d="M40 500c60-20 240-20 330 0Z" fill="#fff3ea"/>`;
+const TURN=d=>`<path d="${d}" fill="none" stroke="#ffd76e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`;
+const BODY=back=>`<circle cx="200" cy="160" r="150" fill="var(--halo)"/><path d="M20 306H380" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M172 98 150 142 146 186M228 98 250 142 254 186" stroke="#eeb795" stroke-width="15"/><path d="M200 60V92" stroke="#d9936f" stroke-width="16"/><path d="M185 186 182 296M215 186 218 296" stroke="#2f0a1e" stroke-width="27"/><path d="M180 300H172M220 300H228" stroke="#fff0e8" stroke-width="13"/></g><path d="M166 92Q200 80 234 92C236 112 224 132 222 148 222 164 232 176 232 192H168C168 176 178 164 178 148 176 132 164 112 166 92Z" fill="#ff9d84"/><path d="M168 176C172 184 170 196 172 206H228C230 196 228 184 232 176Z" fill="#2f0a1e"/><circle cx="200" cy="38" r="25" fill="#5a1a33"/>${back?'<circle cx="200" cy="18" r="12" fill="#74263f"/>':'<circle cx="200" cy="44" r="19" fill="#f8cdb0"/><circle cx="193" cy="43" r="2.4" fill="#43102a"/><circle cx="207" cy="43" r="2.4" fill="#43102a"/><path d="M194 52c4 3 8 3 12 0" stroke="#c8405a" stroke-width="2.5" fill="none"/>'}`;
+const FV='20 20 360 480',BV='20 -28 360 346';
+const PO={
+face:{z:'visage',n:'De face',v:FV,d:()=>HEAD+FEAT,c:['Regardez l’objectif, visage détendu, bouche fermée.','Téléphone à hauteur des yeux, à 50 cm. Ne penchez pas la tête.','Yeux et menton dans l’ovale.']},
+sourire:{z:'visage',n:'Grand sourire',v:FV,d:()=>HEAD+SMILE,c:['Même position que de face.','Souriez largement en montrant les dents : c’est là que les sillons se voient le mieux.','Tenez le sourire jusqu’au déclenchement.']},
+quart:{z:'visage',n:'Trois quarts',v:FV,d:()=>HEAD+`<g transform="translate(62 0) scale(.8 1)">${FEAT}</g>`+TURN('M130 470C180 492 240 492 288 466M268 458l22 7-10 21'),c:['Tournez la tête à moitié, comme pour regarder par-dessus le bord du téléphone.','L’autre joue doit rester juste visible.','Toujours le même côté, visage neutre.']},
+profil:{z:'visage',n:'Profil',v:FV,d:()=>PROF+TURN('M70 440C40 420 34 392 46 366M30 380l17-16 14 19'),c:['Placez votre épaule face au téléphone et regardez droit devant.','Menton à l’horizontale, cheveux derrière l’oreille.','Toujours le même côté que la dernière fois.']},
+cface:{z:'corps',n:'Corps de face',v:BV,d:()=>BODY(0),c:['Tenue de sport ajustée, toujours la même.','Téléphone posé à hauteur du nombril, à 2 mètres, bien droit.','Pieds largeur de hanches, bras légèrement écartés, ventre relâché.']},
+cprofil:{z:'corps',n:'Corps de profil',v:BV,d:()=>FIG+man(EX.res,st(0)),c:['Tournez-vous d’un quart de tour, toujours du même côté.','Regardez devant vous, bras le long du corps.','Ne rentrez pas le ventre : la comparaison serait faussée.']},
+cdos:{z:'corps',n:'Corps de dos',v:BV,d:()=>BODY(1),c:['Tournez le dos au téléphone, tête droite.','Bras légèrement écartés, épaules basses.','Utilisez le minuteur de 10 secondes.']}};
+const psvg=(k,l)=>`<svg viewBox="${PO[k].v}" ${l?`role="img" aria-label="Pose : ${PO[k].n}"`:'aria-hidden="true"'}>${PO[k].d()}</svg>`;
+const mine=k=>SV.ph.filter(x=>x.pose===k).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:a.ts-b.ts),src=x=>'/_blob/'+encodeURIComponent(x.asset);
+let assets=null,ask=null,askImg=false;
+(async()=>{try{assets=await claude.use('assets')}catch{}if(M==='suivi'&&!P)suivi()})();
+(async()=>{try{ask=await claude.use('sample');askImg=!!(await ask?.limits())?.images}catch{}if(M==='suivi'&&!P)notes()})();
+function suivi(){
+ const last=SV.ph.filter(x=>PO[x.pose]?.z===SV.z).map(x=>x.day).sort().at(-1);
+ let nx='';if(last){const [y,m,d]=last.split('-').map(Number),t=new Date(y,m-1,d+28);nx=t<=new Date()?`Dernière série ${SV.z} le ${dl(last)} : c’est le moment d’en refaire une.`:`Dernière série ${SV.z} le ${dl(last)}. Prochaine conseillée le ${dl(key(t))}.`}
+ $('when').textContent=nx||'Prenez votre série de départ aujourd’hui, puis une nouvelle toutes les 4 semaines. Même lumière, même heure, même cadrage : c’est ce qui rend l’évolution visible.';
+ document.querySelectorAll('#zone button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===SV.z));
+ $('poses').innerHTML=Object.keys(PO).filter(k=>PO[k].z===SV.z).map(k=>`<button data-p="${k}" aria-pressed="${k===SV.p}">${psvg(k)}${PO[k].n}<br><small>${mine(k).length||'aucune'} photo${mine(k).length>1?'s':''}</small></button>`).join('');
+ const o=PO[SV.p],no=!assets||!SV.ok;
+ $('guide').innerHTML=psvg(SV.p,1)+`<div><h2>${o.n}</h2><ol>${o.c.map(x=>`<li>${x}</li>`).join('')}<li>Face à une fenêtre, sans flash, sans filtre${SV.z==='visage'?', peau nue et cheveux attachés':''}.</li></ol><div class="btns"><button class="go" id="tk" ${no?'disabled':''}>Prendre la photo</button><button class="x2" id="gl" ${no?'disabled':''}>Choisir une photo</button></div><p class="note" id="gm">${no?'Connexion à votre espace photo en cours. Si ce message reste, ouvrez l’application depuis votre compte Claude.':'Vos photos sont rangées dans votre espace privé. Pour qu’elles le restent, ne partagez pas cette application.'}</p></div>`;
+ pair();meas();
+}
+function pair(){
+ const l=mine(SV.p),ids=l.map(x=>x.id);
+ if(!ids.includes(SV.a))SV.a=ids[0]||null;if(!ids.includes(SV.b))SV.b=ids.at(-1)||null;
+ const a=l.find(x=>x.id===SV.a),b=l.find(x=>x.id===SV.b),one=l.length<2,n=a&&b?Math.abs(dnum(b.day)-dnum(a.day)):0;
+ $('ct').textContent=!l.length?'Avant et après':one?'Votre point de départ':`${PO[SV.p].n}, ${n} jour${n>1?'s':''} d’écart`;
+ for(const [s,v] of [['pa',SV.a],['pb',SV.b]]){$(s).innerHTML=l.map((x,i)=>`<option value="${esc(x.id)}">${esc(dl(x.day,{day:'numeric',month:'short',year:'numeric'}))}${i?'':' (départ)'}</option>`).join('');$(s).value=v||'';$(s).hidden=!l.length}
+ $('pb').hidden=one;
+ const im=(x,t)=>x?`<img src="${esc(src(x))}" alt="${esc(PO[SV.p].n+', '+dl(x.day))}">`:`<div class="no">${t}</div>`;
+ const put=(id,h)=>{if($(id).dataset.h!==h){$(id).dataset.h=h;$(id).innerHTML=h}};
+ put('ia1',im(a,'Votre photo de départ apparaîtra ici.'));put('ia2',im(one?null:b,l.length?'La prochaine photo de cette pose apparaîtra ici, à côté de la première.':'Puis la plus récente ici, avec sa date.'));
+ $('del').hidden=!l.length;$('del').textContent=one?'Supprimer cette photo':'Supprimer la photo de droite';delete $('del').dataset.ok;
+ notes();
+}
+const IC={amélioration:['↑','Amélioration'],stable:['=','Stable'],recul:['↓','Recul'],incertain:['?','Difficile à dire'],repère:['•','Repère']};
+function notes(){
+ const l=mine(SV.p),a=l.find(x=>x.id===SV.a),b=l.find(x=>x.id===SV.b),box=$('ia');
+ if(!l.length){box.innerHTML='<h2>Les notes de l’IA</h2><p>Dès votre première photo, l’IA décrit votre point de départ. Avec une deuxième, elle compare les deux dates zone par zone, en tenant compte de vos mesures et de vos séances.</p>';return}
+ const r=SV.ia[iaId(a,b)],f=r?.r;
+ box.innerHTML=`<h2>Les notes de l’IA</h2>`+(f?`<p class="note">Analyse du ${esc(dl(r.day))}. Photos comparables : ${esc(f.comparables)}. ${esc(f.conditions)}</p><p>${esc(f.resume)}</p><ul>${f.notes.map(x=>{const i=IC[x.tendance]||IC.incertain;return `<li><i aria-hidden="true">${i[0]}</i><span><b>${esc(x.zone)}, ${i[1].toLowerCase()}</b><br>${esc(x.texte)}</span></li>`}).join('')}</ul>${f.conseils.length?`<h3>Pour la suite</h3><ol style="margin:0;padding-left:1.2em">${f.conseils.map(x=>`<li style="display:list-item">${esc(x)}</li>`).join('')}</ol>`:''}`:`<p>${a===b?'Obtenez une description neutre de votre point de départ et des zones à suivre.':`Comparez le ${esc(dl(a.day))} et le ${esc(dl(b.day))}.`}</p>`)+
+ (SV.err?`<p><b>${esc(SV.err)}</b></p>`:'')+(askImg?`<div class="btns"><button class="${f?'x2':'go'}" id="an" ${SV.busy?'disabled':''}>${SV.busy?'Analyse en cours…':f?'Refaire l’analyse':'Analyser'}</button></div><p class="note">Les photos affichées, vos mesures et vos séances sont envoyées à Claude pour cette analyse, qui utilise votre forfait. Ce sont des observations, pas un avis médical.</p>`:'<p class="note">L’analyse par l’IA n’est pas disponible dans cette fenêtre. Ouvrez l’application depuis votre compte Claude.</p>');
+}
+const iaId=(a,b)=>`ia-${a?.id}_${b?.id}`;
+const small=x=>new Promise((ok,ko)=>{const i=new Image;i.onload=()=>{try{const k=Math.min(1,1200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=i.naturalWidth*k;c.height=i.naturalHeight*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko({code:'image_rejected'}),'image/jpeg',.88)}catch(e){ko(e)}};i.onerror=()=>ko({code:'image_rejected'});i.src=src(x)});
+const F=[['poids','Poids','kg',30,300],['taille','Tour de taille','cm',40,200],['hanches','Tour de hanches','cm',50,220],['cuisse','Tour de cuisse','cm',25,120],['bras','Tour de bras','cm',12,80],['sommeil','Sommeil','h',0,16],['energie','Énergie','sur 5',1,5]];
+function context(a,b){
+ const ds=Object.keys(S.days).filter(d=>d>=a.day&&d<=b.day),c=k=>ds.filter(d=>S.days[d][k]>0).length,near=d=>{const k=Object.keys(S.me).filter(x=>S.me[x].ts&&Math.abs(dnum(x)-dnum(d))<=7).sort((x,y)=>Math.abs(dnum(x)-dnum(d))-Math.abs(dnum(y)-dnum(d)))[0];return k?k+' : '+F.filter(f=>S.me[k][f[0]]!=null).map(f=>`${f[1]} ${S.me[k][f[0]]} ${f[2]}`).join(', '):'aucune mesure'};
+ const ch=Object.keys(EX).map(i=>{const p=loads(i).filter(x=>x[0]>=a.day&&x[0]<=b.day);return p.length>1?`${EX[i].n} ${p[0][1]} → ${p.at(-1)[1]} kg`:''}).filter(Boolean).slice(0,8);
+ return `Mesures proches de la première date : ${near(a.day)}\nMesures proches de la seconde date : ${near(b.day)}\nEntre les deux : ${c('matin')} rituels visage du matin, ${c('soir')} du soir, ${c('sillons')} séances sillons, ${c('muscu')} séances de muscu.\nCharges : ${ch.join(' ; ')||'pas encore de progression notée'}`;
+}
+async function analyse(){
+ const l=mine(SV.p);let a=l.find(x=>x.id===SV.a),b=l.find(x=>x.id===SV.b);if(!a||!b||SV.busy)return;
+ const id=iaId(a,b),one=a===b;if(b.day<a.day)[a,b]=[b,a];SV.busy=true;SV.err='';notes();
+ const q=`Tu aides une personne adulte à suivre l'évolution de son ${SV.z==='visage'?'visage (massage du visage, attention particulière aux sillons nasogéniens)':'corps (musculation avec haltères, objectif : mincir et se raffermir)'} à partir de ses propres photos, prises par elle. Pose : ${PO[SV.p].n}.
+${one?`Une seule image : la photo de départ du ${a.day}. Décris des repères neutres pour les comparaisons futures ; chaque note a la tendance "repère".`:`Image 1 : ${a.day}. Image 2 : ${b.day}. Écart : ${dnum(b.day)-dnum(a.day)} jours. Compare-les zone par zone.`}
+${context(a,b)}
+Règles : décris seulement ce qui se voit vraiment. ${SV.z==='visage'?'Zones possibles : sillons nasogéniens, joues et pommettes, contour des yeux, front, ovale et mâchoire, éclat et gonflement.':'Zones possibles : posture, épaules et bras, dos, taille et ventre, fessiers et cuisses.'} Vérifie d'abord si lumière, angle, distance, expression et tenue sont comparables ; si une différence peut venir de là, dis-le et mets "incertain". N'invente jamais un progrès, et dis franchement quand rien n'a changé : c'est normal en quelques semaines. Pas de note de beauté, pas d'âge estimé, pas de poids ni de taux de graisse estimés, pas de diagnostic, pas de comparaison à un idéal, pas de jugement. Ne pousse pas à manger très peu ni à maigrir vite. Ton simple, bienveillant, vouvoiement, en français. Si l'image ne montre pas la pose attendue, dis-le dans "conditions" avec "comparables":"non".
+Réponds uniquement avec un objet JSON : {"comparables":"oui"|"en partie"|"non","conditions":"une phrase","resume":"deux phrases maximum","notes":[{"zone":"...","tendance":"amélioration"|"stable"|"recul"|"incertain"|"repère","texte":"une ou deux phrases"}],"conseils":["2 ou 3 conseils concrets : massage, exercices ou prise de vue"]}. Entre 3 et 6 notes.`;
+ try{
+  const im=await Promise.all((one?[a]:[a,b]).map(small)),v=await ask.json(q,{images:im,cache:false});
+  if(!v||!Array.isArray(v.notes))throw{code:'invalid_json'};
+  const g=x=>String(x??'').slice(0,600),r={comparables:g(v.comparables),conditions:g(v.conditions),resume:g(v.resume),notes:v.notes.slice(0,8).map(x=>({zone:g(x?.zone),tendance:g(x?.tendance),texte:g(x?.texte)})),conseils:(Array.isArray(v.conseils)?v.conseils:[]).slice(0,4).map(g)};
+  const d={day:key(new Date()),ts:Date.now(),r};SV.ia[id]=d;
+  try{await col.doc(id).set(d)}catch{SV.err='Analyse affichée, mais non enregistrée.'}
+ }catch(e){SV.err={not_granted:'Vous n’avez pas autorisé l’analyse. Rechargez l’application pour y revenir.',rate_limited:'Limite d’utilisation atteinte. Réessayez plus tard.',image_rejected:'Une des photos n’a pas pu être lue.',refused:'Claude n’a pas pu analyser ces photos. Essayez avec un autre cadrage.',session_expired:'Reconnectez-vous à Claude, puis réessayez.'}[e?.code]||'L’analyse n’a pas abouti. Réessayez dans un instant.'}
+ SV.busy=false;notes();
+}
+/* caméra guidée */
+let str=null,face='user',shotB=null,cnt=0,fromFile=false;
+const stop=()=>{cnt++;str?.getTracks().forEach(t=>t.stop());str=null;$('vid').srcObject=null;$('cnt').textContent=''};
+const camUI=s=>{ // s : 'live' | 'review'
+ const rv=s==='review',l=mine(SV.p).at(-1);$('cam').hidden=false;$('home').inert=true;document.body.style.overflow='hidden';
+ $('cn').textContent=PO[SV.p].n;$('vid').hidden=rv;$('shotp').hidden=!rv;$('cf').style.visibility=rv?'hidden':'';$('cr').hidden=!rv;$('cdl').hidden=!rv;$('cs1').textContent=rv?'Garder':SV.z==='corps'?'Photo dans 10 s':'Photo dans 3 s';$('cs1').disabled=false;$('ce').textContent='';
+ $('cgl').hidden=!l;if(l&&$('gh').getAttribute('src')!==src(l))$('gh').src=src(l);$('gh').hidden=!l||!$('cg').checked;
+ $('gd').innerHTML=rv?'':SV.z==='corps'?'<circle cx="150" cy="56" r="26"/><path d="M150 20V384M70 376H230M104 96H196"/>':SV.p==='profil'?'<ellipse cx="150" cy="190" rx="100" ry="125"/><path d="M40 175H260"/>':'<ellipse cx="150" cy="190" rx="86" ry="122"/><path d="M50 175H250M150 60V320"/>';
+};
+async function live(){
+ stop();shotB=null;const me=cnt;
+ try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:face,width:{ideal:1920},height:{ideal:1440}}});if(me!==cnt)return s.getTracks().forEach(t=>t.stop());str=s;camUI('live');$('vid').srcObject=s;$('vid').style.transform=$('gh').style.transform=face==='user'?'scaleX(-1)':'';await $('vid').play()}
+ catch{closeCam();$('gm').textContent='La caméra guidée n’est pas disponible ici. Choisissez « Appareil photo » dans la fenêtre qui s’ouvre avec « Choisir une photo », en suivant la pose ci-dessus.';$('gl').className='go';$('tk').className='x2'}
+}
+const closeCam=()=>{stop();$('cam').hidden=true;$('home').inert=false;document.body.style.overflow='';if($('shotp').src)URL.revokeObjectURL($('shotp').src);shotB=null};
+// recadre en 3:4, réduit, et retire les données cachées (lieu, appareil)
+const frame=(el,w,h)=>new Promise((ok,ko)=>{let cw=w,ch=w*4/3;if(ch>h){ch=h;cw=h*3/4}const k=Math.min(1,1200/cw),c=document.createElement('canvas');c.width=Math.round(cw*k);c.height=Math.round(ch*k);c.getContext('2d').drawImage(el,(w-cw)/2,(h-ch)/2,cw,ch,0,0,c.width,c.height);c.toBlob(b=>b?ok(b):ko(),'image/jpeg',.88)});
+const review=(b,file)=>{stop();shotB=b;fromFile=file;$('gh').style.transform='';$('shotp').src=URL.createObjectURL(b);$('cd').value=$('cd').max=key(new Date());camUI('review')};
+async function snap(){
+ const me=++cnt;$('cs1').disabled=true;for(let i=SV.z==='corps'?10:3;i;i--){$('cnt').textContent=i;ding(440);await new Promise(r=>setTimeout(r,1000));if(me!==cnt||!str)return}
+ $('cnt').textContent='';ding(660);try{const v=$('vid');review(await frame(v,v.videoWidth,v.videoHeight),false)}catch{$('cs1').disabled=false;$('ce').textContent='La photo n’a pas pu être prise. Réessayez.'}
+}
+async function keepShot(){
+ const day=$('cd').value;if(!/^\d{4}-\d\d-\d\d$/.test(day)||day>key(new Date()))return $('ce').textContent='Choisissez une date valide, aujourd’hui au plus tard.';
+ $('cs1').disabled=true;$('ce').textContent='Enregistrement…';let up=null;const ts=Date.now(),id='ph-'+ts;
+ try{up=await assets.upload(shotB);const d={pose:SV.p,day,ts,asset:up.id};await col.doc(id).set(d);if(!SV.ph.some(x=>x.id===id))SV.ph.push({id,...d});SV.a=mine(SV.p)[0].id;SV.b=mine(SV.p).at(-1).id;closeCam();suivi()}
+ catch(e){if(up)assets.delete(up.id).catch(()=>{});$('cs1').disabled=false;$('ce').textContent='La photo n’est pas enregistrée. Vérifiez votre connexion et réessayez.'}
+}
+$('cx').onclick=closeCam;$('cr').onclick=()=>fromFile?(closeCam(),$('file').click()):live();$('cs1').onclick=()=>shotB?keepShot():snap();$('cf').onclick=()=>{face=face==='user'?'environment':'user';live()};$('cg').onchange=()=>{$('gh').hidden=!$('cg').checked};
+$('file').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;const u=URL.createObjectURL(f),i=new Image;try{i.src=u;await i.decode();review(await frame(i,i.naturalWidth,i.naturalHeight),true)}catch{$('gm').textContent='Ce fichier n’a pas pu être lu. Essayez une photo au format JPEG ou PNG.'}URL.revokeObjectURL(u)};
+$('guide').onclick=ev=>{const t=ev.target.id;if(t==='tk'){face=SV.z==='corps'?'environment':'user';live()}if(t==='gl')$('file').click()};
+$('zone').onclick=ev=>{const z=ev.target.dataset.z;if(z){SV.z=z;SV.p=z==='visage'?'face':'cface';SV.a=SV.b=null;SV.err='';suivi()}};
+$('poses').onclick=ev=>{const b=ev.target.closest('button');if(b){const x=$('poses').scrollLeft;SV.p=b.dataset.p;SV.a=SV.b=null;SV.err='';suivi();$('poses').scrollLeft=x;document.querySelector(`#poses [data-p=${SV.p}]`).focus({preventScroll:true})}};
+$('pa').onchange=ev=>{SV.a=ev.target.value;SV.err='';pair()};$('pb').onchange=ev=>{SV.b=ev.target.value;SV.err='';pair()};
+$('ia').onclick=ev=>{if(ev.target.id==='an')analyse()};
+$('del').onclick=async()=>{const b=$('del');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmer la suppression définitive';return}
+ const x=SV.ph.find(p=>p.id===SV.b);if(!x)return;b.disabled=true;try{await assets.delete(x.asset);await col.doc(x.id).delete();for(const k in SV.ia)if(k.includes(x.id))await col.doc(k).delete();SV.ph=SV.ph.filter(p=>p!==x);SV.b=null;suivi()}catch{pair();$('del').textContent='Suppression incomplète, réessayez'}b.disabled=false};
+/* mesures */
+const loads=i=>Object.keys(S.days).filter(d=>S.days[d].sets?.[i]?.length).sort().map(d=>[d,Math.max(...S.days[d].sets[i].map(x=>+x[0]||0))]);
+$('mf').innerHTML=`<label>Date<input type="date" id="m-day"></label>`+F.map(f=>`<label>${f[1]} (${f[2]})<input id="m-${f[0]}" inputmode="decimal" autocomplete="off"></label>`).join('');
+let dirty=false;const fill=()=>{for(const f of F)$('m-'+f[0]).value=S.me[$('m-day').value]?.[f[0]]?.toString().replace('.',',')??''};
+$('mf').oninput=ev=>{if(ev.target.id==='m-day'){dirty=false;fill()}else dirty=true};
+$('ms').onclick=()=>{const d=$('m-day').value,o={ts:Date.now()};if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>key(new Date()))return $('mm').textContent='Choisissez une date, aujourd’hui au plus tard.';
+ for(const [k,n,u,lo,hi] of F){const t=$('m-'+k).value.trim().replace(',','.');if(!t)continue;const v=+t;if(!(v>=lo&&v<=hi)){$('mm').textContent=`${n} : entrez un nombre entre ${lo} et ${hi}.`;$('m-'+k).focus();return}o[k]=v}
+ if(Object.keys(o).length<2&&!S.me[d])return $('mm').textContent='Entrez au moins une mesure.';
+ S.me[d]=o;dirty=false;save('me-'+d);meas();$('mm').textContent=`Mesures du ${dl(d)} enregistrées${col?'':' sur cet appareil'}.`};
+const series=k=>{if(EX[k])return loads(k);if(k==='min'){const o={};for(const d in S.days)if(S.days[d].muscu>0){const [y,m,j]=d.split('-').map(Number),t=new Date(y,m-1,j);t.setDate(t.getDate()-(t.getDay()+6)%7);const w=key(t);o[w]=(o[w]||0)+(+S.days[d].min||0)}return Object.entries(o).sort()}return Object.keys(S.me).filter(d=>S.me[d][k]!=null).sort().map(d=>[d,S.me[d][k]])};
+let CK='poids';const nf=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1});
+function meas(){
+ $('m-day').max=key(new Date());if(!$('m-day').value)$('m-day').value=key(new Date());if(!dirty&&!$('mf').contains(document.activeElement))fill();
+ const op=[...F.map(f=>[f[0],f[1],f[2]]),['min','Muscu par semaine','min'],...Object.keys(EX).filter(i=>loads(i).length).map(i=>[i,'Charge, '+EX[i].n,'kg'])];
+ if(document.activeElement!==$('cs'))$('cs').innerHTML=op.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('');if(!op.some(o=>o[0]===CK))CK='poids';$('cs').value=CK;
+ $('tiles').innerHTML=F.map(f=>{const p=series(f[0]);if(!p.length)return '';const l=p.at(-1)[1],d=l-p[0][1];return `<div><small>${f[1]}</small><b>${nf(l)} ${f[2]}</b><small>${p.length>1?`${d>0?'+':d<0?'−':''}${nf(Math.abs(d))} depuis le ${dl(p[0][0],{day:'numeric',month:'short'})}`:'point de départ'}</small></div>`}).join('')||'<p>Vos chiffres clés et leurs courbes apparaîtront ici dès la première mesure.</p>';
+ const w=series('poids'),z=w.at(-1),y=z&&w.filter(x=>dnum(z[0])-dnum(x[0])>=14).at(-1);
+ if(y&&(y[1]-z[1])/y[1]/((dnum(z[0])-dnum(y[0]))/7)>.01)$('tiles').innerHTML+='<p style="grid-column:1/-1"><b>Vous perdez plus de 1 % de votre poids par semaine.</b> C’est rapide et cela coûte du muscle : mangez un peu plus, et parlez-en à un médecin si ce n’est pas voulu.</p>';
+ chart(op.find(o=>o[0]===CK));
+}
+function chart(o){
+ const p=series(CK),box=$('ch'),W=box.clientWidth,H=240,L=44,R=16;$('cl').hidden=!op1();
+ $('mt').innerHTML=p.length?`<details><summary>Voir les valeurs</summary><table><tr><th>${CK==='min'?'Semaine du':'Date'}</th><th>${esc(o[1])}</th></tr>${[...p].reverse().map(x=>`<tr><td>${dl(x[0])}</td><td>${nf(x[1])} ${o[2]}</td></tr>`).join('')}</table></details>`:'';
+ if(!p.length||!W){box.innerHTML=op1()?`<p>Pas encore de valeur pour « ${esc(o[1])} ».</p>`:'';return}
+ const vs=p.map(x=>x[1]),sp=Math.max(Math.max(...vs)-Math.min(...vs),CK==='min'?30:2),step=[.5,1,2,5,10,20,50,100,200,500].find(s=>sp/s<=3)||1000,lo=CK==='min'?0:Math.floor(Math.min(...vs)/step)*step,hi=Math.max(lo+step,Math.ceil((Math.max(...vs)+step*.05)/step)*step);
+ const d0=dnum(p[0][0]),d1=dnum(p.at(-1)[0]),X=d=>d1===d0?(L+W-R)/2:L+8+(dnum(d)-d0)/(d1-d0)*(W-L-R-16),Y=v=>H-30-(v-lo)/(hi-lo)*(H-74),t=[];for(let v=lo;v<=hi+1e-9;v+=step)t.push(v);
+ const sh=d=>dl(d,{day:'numeric',month:'short'}),q=p.map(x=>[X(x[0]),Y(x[1])]);
+ box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o[1])}, de ${nf(vs[0])} à ${nf(vs.at(-1))} ${o[2]}">${t.map(v=>`<path d="M${L} ${Y(v)}H${W-R}" stroke="var(--halo)"/><text x="${L-8}" y="${Y(v)+5}" text-anchor="end">${nf(v)}</text>`).join('')}<path d="M${q.map(x=>x.map(f1).join(' ')).join('L')}" fill="none" stroke="var(--act)" stroke-width="2.5" stroke-linejoin="round"/>${p.length<=40?q.map(x=>`<circle cx="${f1(x[0])}" cy="${f1(x[1])}" r="5" fill="var(--act)" stroke="var(--bg)" stroke-width="2"/>`).join(''):''}<path id="cr1" stroke="var(--ink)" stroke-dasharray="3 4"/>${p.length>1?`<text x="${L}" y="${H-6}">${sh(p[0][0])}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${sh(p.at(-1)[0])}</text>`:`<text x="${X(p[0][0])}" y="${H-6}" text-anchor="middle">${sh(p[0][0])}</text>`}</svg><div id="tip" hidden></div>`;
+ const tip=i=>{$('tip').hidden=false;$('tip').textContent=`${sh(p[i][0])} : ${nf(p[i][1])} ${o[2]}`;const h=$('tip').offsetWidth/2;$('tip').style.left=Math.min(W-h,Math.max(h,q[i][0]))+'px';$('cr1').setAttribute('d',`M${q[i][0]} 30V${H-30}`)};
+ const sv=box.firstChild;sv.onpointermove=sv.onpointerdown=ev=>{const x=ev.clientX-sv.getBoundingClientRect().left;tip(q.reduce((b,z,i)=>Math.abs(z[0]-x)<Math.abs(q[b][0]-x)?i:b,0))};sv.onpointerleave=()=>{$('tip').hidden=true;$('cr1').removeAttribute('d')};
+}
+const op1=()=>F.some(f=>series(f[0]).length)||series('min').length;
+$('cs').onchange=ev=>{CK=ev.target.value;meas();$('cs').value=CK};
+let cw=0;const chRO=new ResizeObserver(()=>{const w=$('ch').clientWidth;if(M==='suivi'&&w&&w!==cw){cw=w;meas()}});chRO.observe($('ch'));
 /* ---------- sons et voix ---------- */
 let ac=null,tts=null,lock=null;
 (async()=>{try{tts=await claude.use('tts')}catch{}})();
@@ -441,15 +632,15 @@ $('go').onclick=()=>start();$('kg').onclick=ev=>{const c=ev.target.dataset.s;if(
 const keep=()=>{const it=P.l[P.i];if(!it.lite)P.w={...P.w,[it.i]:num('kgv',300)}};$('kgv').onchange=keep;
 $('quit').onclick=quit;$('prev').onclick=()=>move(-1);$('next').onclick=()=>{if(P.end){quit();M='muscu';draw();if(act().length)start()}else move(1)};
 $('pause').onclick=()=>{if(P.end)return quit();if(P.run&&P.t>=0&&open(P.l[P.i])){log();return move(1)}P.run=!P.run;if(!P.run)hush();show()};
-addEventListener('keydown',ev=>{if(!P||ev.target.matches?.('input')&&ev.key!=='Escape')return;if(ev.key==='Escape')quit();else if(ev.key==='ArrowRight')move(1);else if(ev.key==='ArrowLeft')move(-1)});
+addEventListener('keydown',ev=>{if(!$('cam').hidden&&ev.key==='Escape')return closeCam();if(!P||ev.target.matches?.('input')&&ev.key!=='Escape')return;if(ev.key==='Escape')quit();else if(ev.key==='ArrowRight')move(1);else if(ev.key==='ArrowLeft')move(-1)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&P?.run){P.run=false;hush();show()}});
 let last=0;const loop=now=>{
  const dt=Math.min(1000,now-last)/1000;last=now;
  if(P?.run){P.t+=dt;if(P.t>=P.l[P.i].w&&!open(P.l[P.i])){log();move(1)}else show()}
  for(const s of scenes){if(P&&s!==sc)continue;if(s===sc&&P&&!P.run&&!P.end)continue;if(!calm.matches||s.e.vac&&s.man)pose(s,now);else if(s.e.alt)pose(s,s.e.z?s.e.v:1200)}
  requestAnimationFrame(loop)};
-const boot=d=>{if(RI[d?.M])M=d.M;draw();if(d?.P&&RI[d.P.m])start({n:S.prefs.min,...d.P,l:d.P.l.map(x=>x.i?x:{i:x,w:dur(x),r:6,k:''}),run:false});requestAnimationFrame(loop)};
-const hot=window.claude?.hot;hot?.snapshot(()=>({M,P:P&&!P.end?{m:P.m,l:P.l,i:P.i,t:P.t,n:P.n,w:P.w,sea:P.sea}:null}));
+const boot=d=>{if(RI[d?.M]||d?.M==='suivi')M=d.M;if(d?.sv&&PO[d.sv.p]){SV.p=d.sv.p;SV.z=PO[d.sv.p].z}draw();if(d?.mf){for(const [k,v] of d.mf)if($(k))$(k).value=v;dirty=true}if(d?.P&&RI[d.P.m])start({n:S.prefs.min,...d.P,l:d.P.l.map(x=>x.i?x:{i:x,w:dur(x),r:6,k:''}),run:false});requestAnimationFrame(loop)};
+const hot=window.claude?.hot;hot?.snapshot(()=>({M,sv:{p:SV.p},mf:dirty?[...document.querySelectorAll('#mf input')].map(e=>[e.id,e.value]):null,P:P&&!P.end?{m:P.m,l:P.l,i:P.i,t:P.t,n:P.n,w:P.w,sea:P.sea}:null}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
 </script></body></html>
