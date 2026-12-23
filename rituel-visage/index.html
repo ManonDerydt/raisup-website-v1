@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Rituel visage</title>
+<meta name="claude:search" content="Application bien-être en français : rituels guidés matin et soir de massage du visage et de stomach vacuum, avec un programme court pour les sillons nasogéniens. On suit des gestes animés dessinés sur un visage, avec minuteur, sons et voix, et on coche ses séances dans un suivi hebdomadaire. Fond corail le matin, prune le soir. Aussi : yoga du visage, automassage, routine beauté.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f7a58d;--deep:#ef8a72;--ink:#43102a;--card:#ffd9c8;--act:#43102a;--on:#fff3ea;--halo:#ffc4a8}
+:root[data-m=soir]{color-scheme:dark;--bg:#35102b;--deep:#260a1f;--ink:#ffe9dc;--card:#4f1d40;--act:#ff9d84;--on:#35102b;--halo:#6b2a50}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(36px,6vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,36px);line-height:1.1;letter-spacing:-.01em}h3{font-size:19px;line-height:1.25}
+button,summary,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.band{padding:clamp(28px,5vw,60px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:0;background:none;min-height:44px;padding:0 18px;border-radius:22px;font-weight:600}
+nav button[aria-pressed=true]{background:var(--act);color:var(--on)}
+.hero{padding-top:14px;padding-bottom:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px;align-items:center}
+.hero nav{grid-column:1/-1}
+.txt{display:grid;gap:18px;padding-block:20px 36px}
+.txt p{max-width:44ch}
+.pic{align-self:end}.pic svg,.shot svg{display:block;width:100%;height:auto}
+.pic svg{max-height:560px}
+.go{border:0;background:var(--act);color:var(--on);min-height:56px;padding:0 30px;border-radius:28px;font-weight:700;font-size:19px;justify-self:start}
+.go:disabled{opacity:.5}
+.opts{display:flex;flex-wrap:wrap;gap:4px 22px}
+label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--act);margin:0;flex:none}
+select{font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--card);padding:0 10px}
+.steps{background:var(--deep)}
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:end;margin-bottom:22px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:12px;align-items:start}
+.st{background:var(--card);border-radius:22px;overflow:hidden;position:relative}
+.st summary{display:grid;grid-template-columns:88px minmax(0,1fr) 44px;gap:14px;align-items:center;list-style:none}
+.st summary::-webkit-details-marker{display:none}
+.st summary svg{width:88px;height:96px;display:block;background:var(--halo)}
+.st .ck{position:absolute;right:12px;top:26px}
+.st.off summary>*{opacity:.45}
+.st small,.note{font-size:15px}
+.bod{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;padding:16px}
+.bod .shot{background:var(--halo);border-radius:14px;overflow:hidden;align-self:start}
+.bod ol{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.bod p{grid-column:1/-1}
+.wk{display:grid;grid-template-columns:5.2em repeat(7,minmax(0,1fr));gap:8px 6px;align-items:center;text-align:center;max-width:760px}
+.wk span{font-size:15px;line-height:1.2}.wk .r{text-align:left;font-weight:600}
+.wk button{border:2px solid var(--ink);background:none;height:44px;width:100%;max-width:64px;margin:auto;border-radius:22px;padding:0;font-weight:700}
+.wk button[aria-pressed=true]{background:var(--act);color:var(--on);border-color:var(--act)}
+.wk button:disabled{opacity:.25;cursor:default}
+.track .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px 48px;align-items:center}
+.track .top{margin:0;grid-column:1/-1}
+.big b{display:block;font-size:72px;line-height:1;letter-spacing:-.03em}
+.arr{border:2px solid var(--ink);background:none;border-radius:22px;min-width:44px;height:44px;font-weight:700}
+.know{background:var(--deep)}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 56px}
+.cols div{display:grid;gap:14px;align-content:start}.cols ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+#pl{position:fixed;inset:0;z-index:9;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:auto}
+#pl header,#pl footer{padding:12px max(4vw,16px);display:flex;gap:10px;align-items:center;justify-content:space-between}
+#bar{display:flex;gap:4px;flex:1;max-width:560px}#bar i{flex:1;height:6px;border-radius:3px;background:var(--card);overflow:hidden}#bar i b{display:block;height:100%;width:0;background:var(--act)}
+.x{border:0;background:var(--card);height:44px;padding:0 18px;border-radius:22px;font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);max-width:1160px;width:100%;margin:auto;gap:12px 40px;padding:0 max(4vw,16px);align-items:center;height:100%}
+#shot{height:100%;min-height:0;display:flex;align-items:end;justify-content:center}
+#shot svg{width:100%;height:100%;max-height:74vh}
+.say{display:grid;gap:12px}#clk{font-size:clamp(64px,12vw,120px);font-weight:700;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#ph{font-size:21px;font-weight:600}#cue{max-width:44ch}
+#pl footer{justify-content:center;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+#pl footer button{min-height:56px;min-width:104px;border-radius:28px}
+@media(max-width:700px){
+.hero .in,.track .in,.cols{grid-template-columns:minmax(0,1fr)}
+.txt{padding-block:16px 8px;gap:14px}.pic svg{max-height:380px}
+.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(180px,1fr) auto}.say{gap:6px;padding-bottom:4px}
+#shot svg{max-height:46vh}#clk{font-size:64px}h1#nm{font-size:30px}.go{justify-self:stretch}#pl footer button{flex:1;min-width:0;padding:0 8px}
+.wk{grid-template-columns:3.4em repeat(7,minmax(0,1fr));gap:8px 4px}
+}
+@media(max-width:420px){.bod{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main id="home">
+<section class="band hero"><div class="in">
+<nav aria-label="Choix du rituel"><button data-m="matin">Matin</button><button data-m="soir">Soir</button><button data-m="sillons">Sillons express</button></nav>
+<div class="txt"><h1 id="ti"></h1><p id="de"></p>
+<button class="go" id="go"></button>
+<div class="opts"><label><input type="checkbox" id="snd">Sons</label><label><input type="checkbox" id="voi">Guidage vocal</label></div>
+</div><div class="pic" id="hero"></div></div></section>
+<section class="band steps"><div class="in"><div class="top"><h2>Les gestes</h2><label id="hl">Apnée du vacuum <select id="hold"><option value="5">5 s, débuter</option><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option></select></label></div><div id="list"></div></div></section>
+<section class="band track"><div class="in"><div class="top"><h2 id="wt"></h2><div><button class="arr" id="wp" aria-label="Semaine précédente">←</button> <button class="arr" id="wn" aria-label="Semaine suivante">→</button></div></div>
+<div class="wk" id="wk"></div><p class="big"><b id="tot"></b><span id="totl"></span></p>
+<p class="note" id="sync">Une séance terminée se coche seule. Touchez une case pour corriger.</p></div></section>
+<section class="band know"><div class="in cols">
+<div><h2>Vos sillons : à quoi s’attendre</h2>
+<p>Le massage détend les muscles du sourire et aide à dégonfler le visage. L’effet « repassé » se voit surtout juste après la séance, puis s’estompe. Il n’efface pas un sillon installé, qui tient aussi à la structure du visage et à la perte de volume des joues.</p>
+<p>La gym faciale a un début de preuve : dans une petite étude publiée en 2018 dans JAMA Dermatology, 16 femmes ont suivi 20 semaines d’exercices, 30 minutes par séance, et leurs joues ont été jugées un peu plus pleines. Il n’y avait pas de groupe témoin.</p>
+<p>Pour ralentir leur évolution, le plus solide reste la protection solaire chaque matin et l’absence de tabac.</p></div>
+<div><h2>Avant de commencer</h2>
+<h3>Massage</h3><ul><li>Mains propres et quelques gouttes d’huile ou de crème : la peau ne doit jamais tirer.</li><li>Pression légère, surtout sur le cou, un côté à la fois.</li><li>Pas de massage sur une peau irritée, infectée ou en poussée d’acné, ni après des injections ou une intervention sans l’accord du praticien.</li></ul>
+<h3>Stomach vacuum</h3><ul><li>À jeun le matin ; le soir, au moins 3 heures après le repas.</li><li>À éviter enceinte, après un accouchement ou une opération récente, ou en cas d’hypertension, de maladie cardiaque, de hernie, de glaucome ou d’ulcère, sauf avis médical favorable.</li><li>Vertige, douleur ou malaise : relâchez, respirez, arrêtez la séance.</li><li>Il fait travailler le muscle transverse, mais ne fait pas perdre de graisse.</li></ul></div>
+</div></section></main>
+<div id="pl" role="dialog" aria-modal="true" aria-label="Séance guidée" hidden><header><button class="x" id="quit">Quitter</button><div id="bar"></div></header>
+<div class="stage"><div id="shot"></div><div class="say"><h1 id="nm"></h1><p id="ph" aria-live="polite"></p><div id="clk"></div><p id="cue"></p></div></div>
+<footer><button class="x" id="prev">Précédent</button><button class="go" id="pause">Pause</button><button class="x" id="next">Suivant</button></footer></div>
+<script>
+{
+const $=i=>document.getElementById(i),R='#d0124f';
+// t: glisse | cercle | pince | appui ; p: tracé côté droit de l'image (l'autre côté est en miroir)
+const EX={
+vac:{n:'Stomach vacuum',vac:1,c:'Debout, genoux souples, mains sur les hanches.',s:['Inspirez par le nez, ventre gonflé.','Expirez par la bouche jusqu’à vider complètement les poumons.','Sans reprendre d’air, tirez le nombril vers la colonne et sous les côtes. Tenez.','Relâchez doucement et respirez normalement avant de recommencer.'],w:'Estomac vide uniquement. Lisez les contre-indications plus bas avant la première fois.'},
+cou:{n:'Ouvrir le cou',d:50,alt:1,t:'glisse',p:'M272 335 C274 375 268 405 250 440',c:'Main à plat, de sous l’oreille jusqu’à la clavicule. Très léger.',s:['Posez les doigts à plat sous l’oreille.','Descendez vers la clavicule, comme pour lisser un foulard de soie.','Changez de côté à mi-temps.'],w:'Un seul côté à la fois, sans appuyer.'},
+lis:{n:'Lisser les sillons',d:75,t:'glisse',p:'M225 284 C240 280 262 266 281 236',c:'Partez de l’aile du nez et glissez vers le haut de l’oreille.',s:['Posez les doigts à plat au départ du sillon, contre l’aile du nez.','Glissez lentement en remontant vers l’oreille.','Décollez, revenez, recommencez. Toujours dans ce sens.']},
+cer:{n:'Dénouer les sillons',d:60,t:'cercle',p:'M226 282 C235 292 241 305 243 324',c:'Petits cercles sur place, du nez vers le coin de la bouche.',s:['Placez l’index de chaque côté des narines.','Faites 5 petits cercles sur place, en bougeant la peau sans glisser dessus.','Descendez d’un doigt le long du sillon et recommencez jusqu’au coin des lèvres.']},
+pin:{n:'Pincer-rouler',d:60,t:'pince',p:'M228 284 C238 294 244 306 246 324',c:'Pincez délicatement le pli entre pouce et index, puis relâchez.',s:['Saisissez le pli entre le pouce et l’index.','Roulez doucement la peau une seconde, puis relâchez.','Remontez de la bouche vers le nez.'],w:'Jamais douloureux, et sans laisser de marque.'},
+jou:{n:'Remonter les joues',d:60,t:'glisse',p:'M236 340 C256 326 274 298 284 236',c:'Du coin de la bouche jusqu’à la tempe, avec les phalanges.',s:['Fermez légèrement les poings, phalanges au coin des lèvres.','Remontez le long de la pommette jusqu’à la tempe.','Marquez une pause de 2 secondes à la tempe.']},
+gon:{n:'Gonfler les joues',d:45,t:'air',c:'Faites passer l’air d’une joue à l’autre, lèvres fermées.',s:['Inspirez par le nez et gonflez les deux joues.','Passez l’air à droite, puis à gauche, 3 secondes par côté.','Relâchez, respirez et recommencez.']},
+mac:{n:'Détendre la mâchoire',d:60,t:'cercle',p:'M270 292 C268 304 264 316 258 328',c:'Cercles lents sur le muscle qui durcit quand on serre les dents.',s:['Serrez les dents pour repérer le muscle, puis relâchez.','Bouche entrouverte, faites des cercles lents dessus.','Descendez jusqu’à l’angle de la mâchoire.']},
+yeu:{n:'Contour des yeux',d:45,t:'glisse',p:'M218 236 C232 250 254 248 270 226',c:'Avec l’annulaire, du coin interne vers la tempe, en effleurant.',s:['Utilisez l’annulaire, le doigt le plus doux.','Suivez l’os sous l’œil, du nez vers la tempe.','Ne frottez pas la paupière.']},
+fro:{n:'Lisser le front',d:45,t:'glisse',p:'M226 186 C228 168 232 150 240 132',c:'Des sourcils à la naissance des cheveux, une main après l’autre.',s:['Posez les doigts à plat au-dessus des sourcils.','Remontez jusqu’aux cheveux.','Enchaînez lentement, en relâchant les sourcils.']},
+tem:{n:'Apaiser les tempes',d:45,t:'cercle',p:'M280 214 C281 212 281 210 281 208',c:'Yeux fermés, grands cercles lents. Expirez longuement.',s:['Posez deux doigts sur chaque tempe.','Tournez lentement, sans appuyer fort.','Laissez chaque expiration durer plus longtemps que l’inspiration.']}
+};
+const RI={
+matin:{t:'Réveiller le visage',d:'Le vacuum à jeun, puis un massage qui draine et remonte les traits, avec deux gestes pour les sillons nasogéniens.',l:['vac','cou','cer','lis','jou','yeu','fro'],h:'lis'},
+soir:{t:'Relâcher la journée',d:'Un vacuum loin du repas, puis des gestes lents pour la mâchoire, les sillons et les tempes, sur peau démaquillée.',l:['vac','cou','mac','pin','lis','gon','fro','tem'],h:'pin'},
+sillons:{t:'Cinq minutes pour les sillons',d:'Uniquement les gestes utiles autour du nez et de la bouche, à faire en plus ou les jours pressés.',l:['cou','cer','pin','lis','jou'],h:'cer'}};
+/* ---------- état et sauvegarde ---------- */
+let S={days:{},prefs:{ts:0,off:{},hold:5,snd:true,voi:false}};
+try{const o=JSON.parse(localStorage.getItem('rituel'));if(o?.days)S={days:o.days,prefs:{...S.prefs,...o.prefs}}}catch{}
+let col=null,first=true;const queue={};
+const local=()=>{try{localStorage.setItem('rituel',JSON.stringify(S))}catch{}};
+const push=id=>{if(!col||first)return;queue[id]=(queue[id]||Promise.resolve()).then(()=>col.doc(id).set(id==='prefs'?S.prefs:S.days[id])).then(()=>msg(1),()=>msg(0))};
+const msg=ok=>$('sync').textContent='Une séance terminée se coche seule. Touchez une case pour corriger. '+(ok?'Suivi enregistré dans votre compte.':'Suivi gardé sur cet appareil seulement pour l’instant.');
+const save=id=>{local();push(id)};
+const pref=()=>{S.prefs.ts=Date.now();save('prefs')};
+(async()=>{try{
+ const [db,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=await u?.id();if(!db||!id)return msg(0);
+ col=db.collection('data/users/'+id);
+ col.onSnapshot(q=>{
+  if(q.metadata?.fromCache)return;
+  const seen={};
+  q.docs.forEach(d=>{const v=d.data();
+   if(d.id==='prefs'){seen.prefs=v.ts;if(v.ts>S.prefs.ts)S.prefs={...S.prefs,...v,off:{...v.off}}}
+   else if(/^\d{4}-\d\d-\d\d$/.test(d.id)){seen[d.id]=v;const m=S.days[d.id]={...S.days[d.id]};for(const k of ['matin','soir','sillons'])if(Math.abs(v[k]||0)>Math.abs(m[k]||0))m[k]=v[k]}});
+  local();
+  if(first){first=false;for(const k in S.days)if(['matin','soir','sillons'].some(m=>(S.days[k][m]||0)!==(seen[k]?.[m]||0)))push(k);if(S.prefs.ts>(seen.prefs||0))push('prefs')}
+  msg(1);if(!P)draw();else week();
+ },()=>msg(0));
+}catch{msg(0)}})();
+/* ---------- dessins ---------- */
+const FACE=`<path d="M106 240C84 90 140 48 200 48s116 42 94 192c-3 50 6 96 14 128H92c8-32 17-78 14-128Z" fill="#5a1a33"/>
+<path d="M166 340v66c0 22-52 34-96 50-22 9-32 20-36 44h332c-4-24-14-35-36-44-44-16-96-28-96-50v-66Z" fill="#eeb795"/>
+<path d="M166 362c18 26 50 26 68 0v28c-14 26-54 26-68 0Z" fill="#d9936f"/>
+<path d="M118 452c24 0 50 6 68 20M282 452c-24 0-50 6-68 20" fill="none" stroke="#d9936f" stroke-width="4" stroke-linecap="round"/>
+<path d="M40 500c12-14 40-20 62-18 30 14 166 14 196 0 22-2 50 4 62 18Z" fill="#fff3ea"/>
+<path d="M112 222c-14-6-16 14-10 30 4 12 10 20 18 18ZM288 222c14-6 16 14 10 30-4 12-10 20-18 18Z" fill="#e5a682"/>
+<path data-face d="M112 200C112 120 150 96 200 96s88 24 88 104c0 60-8 104-34 136-18 24-36 38-54 38s-36-14-54-38c-26-32-34-76-34-136Z" fill="#f8cdb0"/>
+<path d="M288 200c0 60-8 104-34 136-18 24-36 38-54 38 40-30 62-76 66-174 2-40-6-70-22-92 30 14 44 44 44 92Z" fill="#eeb795"/>
+<path d="M108 214c-6-84 38-124 92-124s98 40 92 124c-8-44-28-74-62-88-40 34-96 30-122 88Z" fill="#5a1a33"/>
+<path d="M152 62c-2-34 98-34 96 0-6 22-90 22-96 0Z" fill="#74263f"/>
+<g fill="none" stroke="#5a1a33" stroke-width="5" stroke-linecap="round"><path d="M138 190c12-9 28-9 40-3M262 190c-12-9-28-9-40-3"/><path d="M140 217c10 10 26 10 36 0M260 217c-10 10-26 10-36 0" stroke-width="4"/></g>
+<path d="M204 204c4 26 12 44 14 60 1 12-10 14-18 14s-14-2-17-7" fill="none" stroke="#c97f5d" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="146" cy="272" rx="20" ry="13" fill="#f39c86" opacity=".55"/><ellipse cx="254" cy="272" rx="20" ry="13" fill="#e8876f" opacity=".5"/>
+<path d="M176 280c-10 9-15 20-17 32M224 280c10 9 15 20 17 32" fill="none" stroke="#d9936f" stroke-width="3" stroke-linecap="round"/>
+<path d="M172 319c10-8 20-11 28-6 8-5 18-2 28 6-14 20-42 20-56 0Z" fill="#c8405a"/><path d="M172 319c18 5 38 5 56 0" fill="none" stroke="#86203f" stroke-width="3"/>`;
+const HAND=`<g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M58 98 104 190 150 420" stroke="#c98260" stroke-width="58"/><path d="M22 34 66 104M4 18 52 100" stroke="#c98260" stroke-width="19"/><path d="M0 0 46 92" stroke="#f0b793" stroke-width="19"/><path d="M-3-4 1 5" stroke="#d0486a" stroke-width="9"/><path d="M50 90 100 188 146 420" stroke="#f0b793" stroke-width="46"/></g>`;
+const THUMB=`<path d="M0 0C18 22 28 50 48 88" stroke="#c98260" stroke-width="20" stroke-linecap="round" fill="none"/>`;
+const torso=(k,b)=>{const x=150+58*k-16*b,r=150-6*k-4*b;return `M212 70C204 96 ${r+14} 116 ${r} 156 ${r-8} 182 ${r+6} 200 ${r+12} 216 ${x+4} 244 ${x} 262 ${x} 288 ${x+2} 318 156 336 156 366L160 500H290C300 450 312 410 300 380 292 350 262 330 264 290 266 250 292 210 286 160 282 120 262 106 258 70Z`};
+const body=(k,b)=>`<circle cx="224" cy="26" r="44" fill="#f8cdb0"/><path d="M196-8c40-30 92 10 74 62-22 4-34-14-36-32-18 0-34-10-38-30Z" fill="#5a1a33"/><clipPath id="tc"><path data-t d="${torso(k,b)}"/></clipPath><path data-t d="${torso(k,b)}" fill="#f8cdb0"/><g clip-path="url(#tc)"><path d="M246 60C300 200 232 260 246 330l20 60h70V60Z" fill="#eeb795"/><path d="M100 128c60 16 130 0 200-18v106c-60 12-140 12-200 0Z" fill="#c8405a"/><path d="M100 352c70 16 140 10 220-8v170H100Z" fill="#74263f"/></g>
+<path d="M262 128C300 190 316 240 280 300 266 322 244 336 226 344" fill="none" stroke="#d9936f" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+<g data-ar><path d="M66 286H128M110 268l20 18-20 18" fill="none" stroke="${R}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const scenes=new Set();
+function scene(el,id,o={}){
+ const e=EX[id];
+ if(e.vac){el.innerHTML=`<svg viewBox="${o.mini?'90 120 240 262':'20 -30 360 510'}" role="img" aria-label="${e.n}, silhouette de profil">${body(o.mini?1:0,0)}</svg>`}
+ else{
+  const one=f=>`<g data-side="${f}" ${f<0?'transform="translate(400 0) scale(-1 1)"':''}>${e.p?`<path data-p d="${e.p}" fill="none" stroke="${R}" stroke-width="${o.mini?7:6}" stroke-linecap="round" stroke-dasharray="${e.t==='glisse'?'none':'1 14'}"/>${e.t==='glisse'?'<path data-a d="M-13-10 2 0-13 10" fill="none" stroke="'+R+'" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>':''}`:''}</g>`;
+  const hand=f=>e.p&&!o.mini?`<g data-hs="${f}" ${f<0?'transform="translate(400 0) scale(-1 1)"':''}><g data-h>${e.t==='pince'?'<g data-th>'+THUMB+'</g>':''}${HAND}</g></g>`:'';
+  const air=e.t==='air'?`<ellipse data-c="-1" cx="146" cy="306" rx="26" ry="28" fill="#f39c86"/><ellipse data-c="1" cx="254" cy="306" rx="26" ry="28" fill="#f39c86"/>`:'';
+  const s=e.alt?[1]:[1,-1],y=e.p?+e.p.match(/M\S+ (\S+)/)[1]:300;
+  el.innerHTML=`<svg viewBox="${o.mini?`100 ${id==='cou'?290:id==='fro'?70:170} 200 218`:'20 20 360 480'}" role="img" aria-label="${e.n}, geste montré sur un visage">${FACE}${air}${s.map(one).join('')}${s.map(hand).join('')}</svg>`;
+  el.querySelectorAll('[data-p]').forEach(p=>{const a=p.parentNode.querySelector('[data-a]');if(a){const L=p.getTotalLength(),q=p.getPointAtLength(L),r=p.getPointAtLength(L-6);a.setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.atan2(q.y-r.y,q.x-r.x)*57.3})`)}});
+ }
+ if(o.mini)return;
+ const sc={el,e,k:0,b:0,flip:0,man:o.man,q:[...el.querySelectorAll('[data-h]')],p:el.querySelector('[data-p]')};
+ sc.L=sc.p?.getTotalLength();scenes.add(sc);pose(sc,calm.matches?1200:0);return sc;
+}
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+function pose(s,t){
+ const {e}=s;
+ if(e.vac){let k=s.k,b=s.b;if(!s.man){const u=t/1000%12;b=u<3?ease(u/3):1-ease((u-3)/2);k=ease((u-4)/2)-ease((u-9.5)/1.5)}
+  s.el.querySelectorAll('[data-t]').forEach(p=>p.setAttribute('d',torso(k,b)));s.el.querySelector('[data-ar]').style.opacity=k;return}
+ if(e.t==='air'){const u=Math.sin(t/950);s.el.querySelectorAll('[data-c]').forEach(c=>{const g=ease(.5+u*c.dataset.c);c.setAttribute('rx',14+20*g);c.setAttribute('ry',16+20*g);c.setAttribute('cx',200+c.dataset.c*(54+12*g));c.style.opacity=.25+.7*g});return}
+ let f,dx=0,dy=0,op=1,g=0;
+ if(e.t==='glisse'){const u=t%3000/3000;f=ease(u/.75);op=u<.08?u/.08:u>.82?Math.max(0,1-(u-.82)/.14):1}
+ else{const n=e.t==='pince'?3:4,u=t/3200%n,i=Math.floor(u);f=i/(n-1);if(e.t==='pince'){f=1-f;g=ease(Math.sin((u-i)*Math.PI*2)*.5+.5)}else{dx=Math.cos(t/220)*7;dy=Math.sin(t/220)*7}}
+ const q=s.p.getPointAtLength(s.L*f);
+ s.q.forEach(h=>{h.setAttribute('transform',`translate(${q.x+dx+(e.t==='pince'?9-5*g:0)} ${q.y+dy})`);h.style.opacity=op;const th=h.querySelector('[data-th]');th?.setAttribute('transform',`translate(${-26+12*g} 8) rotate(8)`)});
+ if(e.alt)s.el.querySelectorAll('[data-side],[data-hs]').forEach(x=>x.setAttribute('transform',s.flip?'translate(400 0) scale(-1 1)':''));
+}
+/* ---------- accueil ---------- */
+let M=new Date().getHours()<14?'matin':'soir',W=0,P=null,sc=null,heroS=null;
+const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const dur=id=>EX[id].vac?3*(20+S.prefs.hold):EX[id].d,fmt=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+pad(s%60):'');
+const act=()=>RI[M].l.filter(i=>!S.prefs.off[M+i]);
+function draw(){
+ const r=RI[M],a=act(),open=[...document.querySelectorAll('.st details[open]')].map(x=>x.parentNode.dataset.i);
+ document.documentElement.dataset.m=M==='soir'?'soir':'matin';
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===M));
+ $('ti').textContent=r.t;$('de').textContent=r.d;
+ $('go').textContent=a.length?`Commencer, ${Math.round(a.reduce((x,i)=>x+dur(i)+6,0)/60)} min`:'Choisissez un geste';$('go').disabled=!a.length;
+ $('snd').checked=S.prefs.snd;$('voi').checked=S.prefs.voi;$('hold').value=S.prefs.hold;$('hl').hidden=!r.l.includes('vac');
+ for(const s of scenes)if(s!==sc)scenes.delete(s);
+ scene($('hero'),r.h);
+ $('list').innerHTML=r.l.map(i=>{const e=EX[i],off=S.prefs.off[M+i];return `<article class="st${off?' off':''}" data-i="${i}"><details><summary><span class="mi"></span><span><h3>${e.n}</h3><small>${e.vac?'3 cycles, ':''}${fmt(dur(i))}</small></span></summary><div class="bod"><div class="shot"></div><ol>${e.s.map(x=>`<li>${x}</li>`).join('')}</ol>${e.w?`<p><b>${e.w}</b></p>`:''}</div></details><label class="ck"><input type="checkbox" id="c-${i}" aria-label="Inclure ${e.n}" ${off?'':'checked'}></label></article>`}).join('');
+ document.querySelectorAll('.st').forEach(x=>{const i=x.dataset.i,D=x.firstChild;let s;scene(x.querySelector('.mi'),i,{mini:1});
+  D.ontoggle=()=>{if(D.open&&!s)s=scene(x.querySelector('.shot'),i);else if(!D.open&&s){scenes.delete(s);s=null}};
+  if(open.includes(i))D.open=true;
+  x.querySelector('.ck input').onchange=ev=>{S.prefs.off={...S.prefs.off,[M+i]:!ev.target.checked};pref();draw();$('c-'+i).focus()}});
+ week();
+}
+function week(){
+ const n=new Date(),mon=new Date(n.getFullYear(),n.getMonth(),n.getDate()-(n.getDay()+6)%7+W*7),ds=[...Array(7)].map((_,i)=>new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i));
+ $('wt').textContent=W?'Semaine du '+mon.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}):'Cette semaine';$('wn').disabled=!W;$('wn').style.opacity=W?1:.3;
+ $('wk').innerHTML='<span></span>'+ds.map(d=>`<span>${d.toLocaleDateString('fr-FR',{weekday:'short'}).slice(0,3)}<br><b>${d.getDate()}</b></span>`).join('')+[['matin','Matin'],['soir','Soir'],['sillons','Sillons']].map(([m,l])=>`<span class="r">${l}</span>`+ds.map(d=>{const on=S.days[key(d)]?.[m]>0;return `<button data-d="${key(d)}" data-r="${m}" aria-pressed="${on}" aria-label="${l}, ${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}" ${d>n?'disabled':''}>${on?'✓':''}</button>`}).join('')).join('');
+ let t=0;for(let i=0;i<28;i++){const d=S.days[key(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i))];for(const m of ['matin','soir','sillons'])if(d?.[m]>0)t++}
+ $('tot').textContent=t;$('totl').textContent=(t>1?'séances':'séance')+' en 28 jours';
+}
+const mark=(d,m,on)=>{S.days[d]={...S.days[d],[m]:on?Date.now():-Date.now()};save(d);week()};
+$('wk').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const {d,r}=b.dataset;mark(d,r,b.getAttribute('aria-pressed')!=='true');document.querySelector(`[data-d="${d}"][data-r="${r}"]`).focus()};
+$('wp').onclick=()=>{W--;week()};$('wn').onclick=()=>{if(W)W++;week()};
+document.querySelector('nav').onclick=ev=>{const m=ev.target.dataset.m;if(m){M=m;draw()}};
+$('snd').onchange=ev=>{S.prefs.snd=ev.target.checked;pref()};
+$('voi').onchange=ev=>{S.prefs.voi=ev.target.checked;pref();if(S.prefs.voi)say('Je vous guiderai à voix haute.');else hush()};
+$('hold').onchange=ev=>{S.prefs.hold=+ev.target.value;pref();draw()};
+/* ---------- sons et voix ---------- */
+let ac=null,tts=null,lock=null;
+(async()=>{try{tts=await claude.use('tts')}catch{}})();
+const ding=(f=528)=>{if(!S.prefs.snd)return;try{ac??=new AudioContext();ac.resume();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+1.4);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.5)}catch{}};
+const hush=()=>{try{tts?.stop()}catch{}try{speechSynthesis.cancel()}catch{}};
+const dev=x=>{try{const u=new SpeechSynthesisUtterance(x);u.lang='fr-FR';speechSynthesis.cancel();speechSynthesis.speak(u)}catch{}};
+const say=x=>{if(!S.prefs.voi)return;if(tts)tts.speak(x,{language:'fr'}).catch(()=>{});else dev(x)};
+/* ---------- séance ---------- */
+const PRE=6;
+const phases=()=>[['Inspirez',4],['Expirez tout',6],['Aspirez, tenez',S.prefs.hold],['Relâchez, respirez',10]];
+function start(from){ // P: rituel, liste, index, temps écoulé dans le geste (négatif : préparation)
+ P=from||{m:M,l:act(),i:0,t:-PRE,run:true,hold:S.prefs.hold};P.tag='';
+ $('home').inert=true;document.body.style.overflow='hidden';$('pl').hidden=false;$('prev').hidden=$('next').hidden=false;
+ $('bar').innerHTML=P.l.map(()=>'<i><b></b></i>').join('');step(P.t);$('pause').focus();
+ try{navigator.wakeLock?.request('screen').then(l=>lock=l,()=>{})}catch{}
+}
+function step(t=-PRE){
+ const id=P.l[P.i],e=EX[id];P.t=t;P.tag='';scenes.delete(sc);sc=scene($('shot'),id,{man:1});
+ $('nm').textContent=e.n;$('cue').textContent=e.c;
+ if(t<0)say(e.n+'. '+e.c);show();
+}
+function show(){
+ const id=P.l[P.i],e=EX[id],D=dur(id);let tag,n;
+ if(P.t<0){tag='Préparez-vous';n=-P.t}
+ else if(e.vac){const ph=phases(),c=20+S.prefs.hold;let u=P.t%c,j=0;while(j<3&&u>=ph[j][1])u-=ph[j++][1];n=ph[j][1]-u;tag=`${ph[j][0]} (cycle ${Math.min(3,Math.floor(P.t/c)+1)} sur 3)`;
+  const v=u/ph[j][1];sc.b=j===0?ease(v):j===1?1-ease(v):0;sc.k=j===2?ease(u/1.5):j===3?1-ease(u/2):0}
+ else{n=D-P.t;sc.flip=e.alt&&P.t>=D/2;tag=e.alt?(sc.flip?'Deuxième côté':'Premier côté'):'Lentement, sans tirer la peau'}
+ $('clk').textContent=Math.max(0,Math.ceil(n));
+ if(tag!==P.tag){const f=P.tag;P.tag=tag;$('ph').textContent=tag;if(P.t>=0&&P.run){ding(e.vac&&/Aspirez/.test(tag)?396:528);if(e.vac||(f&&e.alt&&sc.flip))say(tag.replace(/ \(.*/,''))}}
+ [...$('bar').children].forEach((x,i)=>x.firstChild.style.width=(i<P.i?100:i>P.i?0:Math.max(0,P.t/D*100))+'%');
+ $('pause').textContent=P.run?'Pause':'Reprendre';
+}
+function move(d){if(!P||P.end)return;const i=P.i+d;if(i<0)return step();if(i>=P.l.length)return finish();P.i=i;step()}
+function finish(){
+ mark(key(new Date()),P.m,true);P.end=true;P.run=false;scenes.delete(sc);sc=scene($('shot'),'tem');[...$('bar').children].forEach(x=>x.firstChild.style.width='100%');
+ $('nm').textContent='Rituel terminé';$('ph').textContent='Séance ajoutée à votre suivi';$('clk').textContent='';$('cue').textContent=P.m==='matin'?'Buvez un verre d’eau et terminez par votre protection solaire.':'Appliquez votre soin habituel et gardez les épaules basses.';
+ $('prev').hidden=$('next').hidden=true;$('pause').textContent='Fermer';ding(660);say('Rituel terminé. Bravo.');
+}
+function quit(){scenes.delete(sc);sc=null;P=null;hush();$('pl').hidden=true;$('home').inert=false;document.body.style.overflow='';try{lock?.release()}catch{}lock=null;draw();$('go').focus()}
+$('go').onclick=()=>start();$('quit').onclick=quit;$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('pause').onclick=()=>{if(P.end)return quit();P.run=!P.run;if(!P.run)hush();show()};
+addEventListener('keydown',ev=>{if(!P)return;if(ev.key==='Escape')quit();else if(ev.key==='ArrowRight')move(1);else if(ev.key==='ArrowLeft')move(-1)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&P?.run){P.run=false;hush();show()}});
+let last=0;const loop=now=>{
+ const dt=Math.min(1000,now-last)/1000;last=now;
+ if(P?.run){P.t+=dt;if(P.t>=dur(P.l[P.i]))move(1);else show()}
+ for(const s of scenes){if(P&&s!==sc)continue;if(s===sc&&P&&!P.run&&!P.end)continue;if(!calm.matches||s.e.vac&&s.man)pose(s,now);else if(s.e.alt)pose(s,1200)}
+ requestAnimationFrame(loop)};
+const boot=d=>{if(RI[d?.M])M=d.M;draw();if(d?.P&&RI[d.P.m])start({...d.P,run:false});requestAnimationFrame(loop)};
+const hot=window.claude?.hot;hot?.snapshot(()=>({M,P:P&&!P.end?{m:P.m,l:P.l,i:P.i,t:P.t}:null}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script></body></html>
