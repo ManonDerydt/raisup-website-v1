@@ -84,7 +84,7 @@ select{font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--
 /* ---- adaptation aux écrans ---- */
 button,summary,select,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{text-wrap:balance}
-.ctl{display:grid;gap:8px;max-width:420px}.ctl label{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px}.ctl select{width:100%;text-overflow:ellipsis}
+.ctl{display:grid;gap:8px;max-width:420px}.ctl label{display:grid;grid-template-columns:5em minmax(0,1fr);gap:8px}.ctl .chk{grid-template-columns:24px minmax(0,1fr);gap:10px}.ctl select{width:100%;text-overflow:ellipsis}
 .go{white-space:nowrap}
 #list{grid-auto-flow:dense}.st:has(details[open]){grid-column:1/-1}
 .bod{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 24px}.bod ol{align-content:start}
@@ -137,7 +137,7 @@ nav{display:grid;grid-template-columns:repeat(4,auto);gap:2px}nav button{padding
 <nav aria-label="Choix du rituel"><button data-m="matin">Matin</button><button data-m="soir">Soir</button><button data-m="sillons">Sillons</button><button data-m="muscu">Muscu</button></nav>
 <div class="txt"><h1 id="ti"></h1><p id="de"></p>
 <div class="seg" id="seg" role="group" aria-label="Durée de la séance"><button data-n="10">10 min</button><button data-n="30">30 min</button><button data-n="60">1 heure</button></div>
-<div class="ctl" id="mc"><label>Matériel <select id="mat"><option value="hal">Haltères</option><option value="sans">Sans matériel</option></select></label><label>Séance <select id="sea"></select></label><label id="ll">Charge <select id="load"><option value="lou">Lourd, 6 à 8 reps</option><option value="deb">Apprendre, 10 à 12 reps</option></select></label><label id="lr">Rythme <select id="lvl"><option value="30">Doux, 30 s d’effort</option><option value="40">Moyen, 40 s d’effort</option><option value="45">Soutenu, 45 s d’effort</option></select></label></div>
+<div class="ctl" id="mc"><label>Matériel <select id="mat"><option value="hal">Haltères</option><option value="sans">Sans matériel</option></select></label><label>Séance <select id="sea"></select></label><label id="ll">Charge <select id="load"><option value="lou">Lourd, 6 à 8 reps</option><option value="deb">Apprendre, 10 à 12 reps</option></select></label><label id="lw" class="chk"><input type="checkbox" id="warm">Ajouter échauffement et étirements</label><label id="lr">Rythme <select id="lvl"><option value="30">Doux, 30 s d’effort</option><option value="40">Moyen, 40 s d’effort</option><option value="45">Soutenu, 45 s d’effort</option></select></label></div>
 <button class="go" id="go"></button>
 <div class="opts"><label><input type="checkbox" id="snd">Sons</label><label><input type="checkbox" id="voi">Guidage vocal</label></div>
 </div><div class="pic" id="hero"></div></div></section>
@@ -150,7 +150,7 @@ nav{display:grid;grid-template-columns:repeat(4,auto);gap:2px}nav button{padding
 <p>Soulever lourd est le meilleur moyen de garder, voire de construire du muscle pendant que vous mincissez : à poids égal, la silhouette est plus ferme. Mais la charge ne fait pas maigrir à elle seule. La graisse part quand vous mangez un peu moins que ce que vous dépensez, avec assez de protéines.</p><p>La balance peut stagner alors que la taille diminue : suivez aussi votre tour de taille et vos charges.</p>
 <p>L’OMS conseille 150 à 300 minutes d’activité modérée par semaine, et du renforcement au moins 2 jours. La marche complète bien la muscu.</p></div>
 <div><h2>S’entraîner tous les jours</h2>
-<ul><li>Avec haltères : jambes, haut du corps, dos et fessiers, épaules et bras, puis gainage. Chaque jour, l’application propose la séance suivante. Prenez 1 ou 2 jours de « Récupération douce » par semaine : c’est pendant le repos que le muscle se renforce.</li><li>Le matin, faites le vacuum d’abord, à jeun, puis la muscu.</li><li>« Lourd » veut dire lourd pour vous : terminez chaque série en sentant qu’il vous restait 1 ou 2 répétitions propres. Si le dos s’arrondit ou si vous donnez de l’élan, allégez.</li><li>Vous débutez ? Passez deux à trois semaines sur « Apprendre » avant « Lourd ».</li><li>Expirez en soulevant, sans bloquer la respiration. Tapis et chaise stable à portée de main.</li><li>Une douleur vive, un malaise ou une gêne dans la poitrine : arrêtez. En cas de grossesse, de problème cardiaque ou articulaire, ou après une longue pause, demandez d’abord un avis médical.</li></ul></div>
+<ul><li>Avec haltères : jambes, haut du corps, dos et fessiers, puis épaules et bras. Chaque jour, l’application propose la séance suivante. Prenez 1 ou 2 jours de « Récupération douce » par semaine : c’est pendant le repos que le muscle se renforce.</li><li>Le matin, faites le vacuum d’abord, à jeun, puis la muscu.</li><li>« Lourd » veut dire lourd pour vous : terminez chaque série en sentant qu’il vous restait 1 ou 2 répétitions propres. Si le dos s’arrondit ou si vous donnez de l’élan, allégez.</li><li>Vous débutez ? Passez deux à trois semaines sur « Apprendre » avant « Lourd ».</li><li>Expirez en soulevant, sans bloquer la respiration. Tapis et chaise stable à portée de main.</li><li>Une douleur vive, un malaise ou une gêne dans la poitrine : arrêtez. En cas de grossesse, de problème cardiaque ou articulaire, ou après une longue pause, demandez d’abord un avis médical.</li></ul></div>
 <div><h2>Vos sillons : à quoi s’attendre</h2>
 <p>Le massage détend les muscles du sourire et aide à dégonfler le visage. L’effet « repassé » se voit surtout juste après la séance, puis s’estompe. Il n’efface pas un sillon installé, qui tient aussi à la structure du visage et à la perte de volume des joues.</p>
 <p>La gym faciale a un début de preuve : dans une petite étude publiée en 2018 dans JAMA Dermatology, 16 femmes ont suivi 20 semaines d’exercices, 30 minutes par séance, et leurs joues ont été jugées un peu plus pleines. Il n’y avait pas de groupe témoin.</p>
@@ -235,12 +235,12 @@ const SE={lj:['Jambes et fessiers',['gob','sdt','hip','fnh','mlh'],'Des charges 
 bas:['Bas du corps',['squ','pon','fen','gen','kic','cha','mol','pla'],'Cuisses, fessiers et mollets'],haut:['Haut du corps',['pom','row','sup','dev','tap','dbg','bir','dip'],'Bras, dos, épaules et ventre'],car:['Cardio et abdos',['jac','squ','clm','gen','dbg','cru','pla','tap'],'Le cœur monte un peu, sans aucun saut'],dou:['Récupération douce',['mar','cat','bir','pon','ouv','isc','epa','enf'],'On bouge en douceur pour récupérer']},ROT=['dou','bas','haut','car','bas','haut','car'],
 WU=['mar','epa','jac','cat','ouv','squ'],CO=['qua','enf','isc','ouv','cat','res'],KS=['matin','soir','sillons','muscu'];
 // avec haltères : on enchaîne les séances dans l'ordre, à partir de la dernière faite
-const SEQ=['lj','lh','ld','lb','lg'],rot=()=>{if(S.prefs.mat!=='hal')return ROT[new Date().getDay()];const d=Object.keys(S.days).filter(k=>SEQ.includes(S.days[k].sea)).sort().at(-1);if(!d)return 'lj';const x=S.days[d].sea;return d===key(new Date())?x:SEQ[(SEQ.indexOf(x)+1)%5]},
+const SEQ=['lj','lh','ld','lb'],rot=()=>{if(S.prefs.mat!=='hal')return ROT[new Date().getDay()];const d=Object.keys(S.days).filter(k=>SEQ.includes(S.days[k].sea)).sort().at(-1);if(!d)return 'lj';const x=S.days[d].sea;return d===key(new Date())?x:SEQ[(SEQ.indexOf(x)+1)%4]},
 avail=()=>Object.keys(SE).filter(k=>k==='dou'||!!SE[k][3]===(S.prefs.mat==='hal'));
 let sea=null,seaSet=false;
 const RG=()=>S.prefs.load==='lou'?[6,8]:[10,12];
 // lourd : a échauffement (min), b exercices, rd séries, z étirements ; sinon circuit de créneaux de 60 s
-const shape=()=>{const n=S.prefs.min,q=n===10?0:n===30?1:2;if(SE[sea][3]){const [b,rd]=(S.prefs.load==='lou'?[[1,3],[3,3],[5,4]]:[[2,2],[4,3],[5,5]])[q];return {hv:1,a:[1,4,6][q],b,rd,mar:0,z:[1,2,4][q]}}const [a,b,rd,mar,z]=[[2,6,1,0,2],[4,7,3,0,5],[6,8,4,14,8]][q];return {a,b,rd,mar,z}};
+const shape=()=>{const n=S.prefs.min,q=n===10?0:n===30?1:2;if(SE[sea][3]){const w=S.prefs.warm,[b,rd]=(S.prefs.load==='lou'?(w?[[1,3],[3,3],[5,4]]:[[2,2],[4,3],[5,5]]):w?[[2,2],[4,3],[5,5]]:[[2,2],[5,3],[5,5]])[q];return {hv:1,a:w?[1,4,6][q]:0,b,rd,mar:0,z:w?[1,2,4][q]:0}}const [a,b,rd,mar,z]=[[2,6,1,0,2],[4,7,3,0,5],[6,8,4,14,8]][q];return {a,b,rd,mar,z}};
 // dernière séance enregistrée d'un exercice, puis poids conseillé
 const hist=(i,not)=>Object.keys(S.days).filter(d=>d!==not&&S.days[d].sets?.[i]?.length).sort().map(d=>S.days[d].sets[i]);
 const advise=(i,not)=>{const e=EX[i],l=hist(i,not).at(-1);if(!l)return {k:e.kg,t:`Première fois : essayez ${e.kg} kg ${e.u}, puis ajustez.`};const k=Math.max(...l.map(x=>+x[0]||0)),top=l.filter(x=>+x[0]===k),up=l.length>1&&top.length===l.length&&l.every(x=>+x[1]>=(e.sec?40:RG()[1]));return up?{k:k+e.inc,t:`Toutes les séries réussies à ${k} kg la dernière fois : essayez ${k+e.inc} kg.`}:{k,t:`La dernière fois : ${k} kg. Gardez ce poids jusqu’à réussir toutes les séries.`}};
@@ -249,7 +249,7 @@ function plan(){
  const w=S.prefs.lvl,{hv,a,b,rd,mar,z}=shape();
  const ok=l=>l.filter(i=>!S.prefs.off['muscu'+i]),rep=(l,k,f)=>l.length?[...Array(k)].map((_,i)=>f(l[i%l.length],i)):[],main=ok(SE[sea][1].slice(0,b));
  if(!main.length)return [];
- if(hv){const R=S.prefs.load==='lou'?110:75,W=S.prefs.load==='lou'?40:45,L=[];main.forEach((i,j)=>{const e=EX[i];if(!j&&a>1&&e.kg&&!e.sec)L.push({i,w:40,r:20,k:'Série légère',set:1,lite:1});for(let q=1;q<=rd;q++)L.push({i,w:e.sec?40:W,r:!L.length?20:q===1&&j?R:q===1?45:R,k:`Série ${q} sur ${rd}`,set:1})});
+ if(hv){const R=S.prefs.load==='lou'?110:75,W=S.prefs.load==='lou'?40:45,L=[];main.forEach((i,j)=>{const e=EX[i];if(!j&&S.prefs.min>10&&e.kg&&!e.sec)L.push({i,w:40,r:20,k:'Série légère',set:1,lite:1});for(let q=1;q<=rd;q++)L.push({i,w:e.sec?40:W,r:!L.length?20:q===1&&j?R:q===1?45:R,k:`Série ${q} sur ${rd}`,set:1})});
   return [...rep(ok(WU),a,i=>({i,w:50,r:10,k:'Échauffement'})),...L,...rep(ok(CO),z,(i,q)=>({i,w:50,r:q?10:30,k:'Étirements'}))]}
  return [...rep(ok(WU),a,i=>({i,w:50,r:10,k:'Échauffement'})),...rep(main,b*rd,(i,j)=>({i,w,r:60-w,k:rd>1?`Tour ${Math.floor(j/b)+1} sur ${rd}`:'Circuit'})),...rep(ok(['mar']),mar?1:0,i=>({i,w:mar*60-10,r:10,k:'Marche active'})),...rep(ok(CO),z,i=>({i,w:50,r:10,k:'Étirements'}))];
 }
@@ -259,7 +259,7 @@ matin:{t:'Réveiller le visage',d:'Le vacuum à jeun, puis un massage qui draine
 soir:{t:'Relâcher la journée',d:'Un vacuum loin du repas, puis des gestes lents pour la mâchoire, les sillons et les tempes, sur peau démaquillée.',l:['vac','cou','mac','pin','lis','gon','fro','tem'],h:'pin'},
 sillons:{t:'Cinq minutes pour les sillons',d:'Uniquement les gestes utiles autour du nez et de la bouche, à faire en plus ou les jours pressés.',l:['cou','cer','pin','lis','jou'],h:'cer'}};
 /* ---------- état et sauvegarde ---------- */
-let S={days:{},prefs:{ts:0,off:{},min:10,lvl:30,mat:'hal',load:'lou',hold:5,snd:true,voi:false}};
+let S={days:{},prefs:{ts:0,off:{},min:10,lvl:30,mat:'hal',load:'lou',warm:false,hold:5,snd:true,voi:false}};
 try{const o=JSON.parse(localStorage.getItem('rituel'));if(o?.days)S={days:o.days,prefs:{...S.prefs,...o.prefs}}}catch{}
 let col=null,first=true;const queue={};
 const local=()=>{try{localStorage.setItem('rituel',JSON.stringify(S))}catch{}};
@@ -353,12 +353,12 @@ const pad=n=>String(n).padStart(2,'0'),key=d=>d.getFullYear()+'-'+pad(d.getMonth
 const dur=id=>EX[id].vac?3*(20+S.prefs.hold):EX[id].d,fmt=s=>s<60?s+' s':Math.floor(s/60)+' min'+(s%60?' '+pad(s%60):'');
 const act=()=>M==='muscu'?plan():RI[M].l.filter(i=>!S.prefs.off[M+i]).map(i=>({i,w:dur(i),r:6,k:''}));
 function draw(){
- const gym=M==='muscu',X=SE[sea=avail().includes(sea)?sea:rot()],{hv,a:wa,b,rd,mar:wm,z:cz}=shape(),r=gym?{t:X[0],d:X[2]+(hv?`. ${rd} séries par exercice, ${S.prefs.load==='lou'?'presque 2 minutes':'75 secondes'} de repos entre les séries.${[1,2,3].every(i=>{const n=new Date();return S.days[key(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i))]?.muscu>0})?' Vous enchaînez 3 jours : la « Récupération douce » est aussi un bon choix.':''}`:'. Échauffement et étirements compris.'),l:[...new Set([...X[1].slice(0,b),...WU.slice(0,wa),...CO.slice(0,cz),...(wm?['mar']:[])])],h:X[1][0]}:RI[M],a=act(),open=[...document.querySelectorAll('.st details[open]')].map(x=>x.parentNode.dataset.i);
+ const gym=M==='muscu',X=SE[sea=avail().includes(sea)?sea:rot()],{hv,a:wa,b,rd,mar:wm,z:cz}=shape(),r=gym?{t:X[0],d:X[2]+(hv?`. ${rd} séries par exercice, ${S.prefs.load==='lou'?'presque 2 minutes':'75 secondes'} de repos entre les séries.${S.prefs.warm?'':' Échauffez-vous de votre côté avant de charger.'}${[1,2,3].every(i=>{const n=new Date();return S.days[key(new Date(n.getFullYear(),n.getMonth(),n.getDate()-i))]?.muscu>0})?' Vous enchaînez 3 jours : la « Récupération douce » est aussi un bon choix.':''}`:'. Échauffement et étirements compris.'),l:[...new Set([...X[1].slice(0,b),...WU.slice(0,wa),...CO.slice(0,cz),...(wm?['mar']:[])])],h:X[1][0]}:RI[M],a=act(),open=[...document.querySelectorAll('.st details[open]')].map(x=>x.parentNode.dataset.i);
  document.documentElement.dataset.m=M==='sillons'?'matin':M;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===M));
  $('ti').textContent=r.t;$('de').textContent=r.d;
  $('go').textContent=a.length?`Commencer, ${gym&&hv?'environ ':''}${Math.round(a.reduce((x,i)=>x+i.w+i.r,0)/60)} min`:'Choisissez un geste';$('go').disabled=!a.length;
- $('snd').checked=S.prefs.snd;$('voi').checked=S.prefs.voi;$('hold').value=S.prefs.hold;$('hl').hidden=!r.l.includes('vac');$('seg').hidden=$('mc').hidden=!gym;$('lvl').value=S.prefs.lvl;$('mat').value=S.prefs.mat;$('load').value=S.prefs.load;$('ll').hidden=!hv;$('lr').hidden=!!hv;
+ $('snd').checked=S.prefs.snd;$('voi').checked=S.prefs.voi;$('hold').value=S.prefs.hold;$('hl').hidden=!r.l.includes('vac');$('seg').hidden=$('mc').hidden=!gym;$('lvl').value=S.prefs.lvl;$('mat').value=S.prefs.mat;$('load').value=S.prefs.load;$('ll').hidden=$('lw').hidden=!hv;$('warm').checked=S.prefs.warm;$('lr').hidden=!!hv;
  document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===S.prefs.min));
  $('sea').innerHTML=avail().map(k=>`<option value="${k}">${SE[k][0]}</option>`).join('');$('sea').value=sea;
  for(const s of scenes)if(s!==sc)scenes.delete(s);
@@ -384,7 +384,7 @@ const mark=(d,m,on)=>{S.days[d]={...S.days[d],[m]:on?Date.now():-Date.now()};if(
 $('cal').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;SD=b.dataset.d;cal();document.querySelector(`[data-d="${SD}"]`).focus()};
 $('day').onchange=ev=>{const k=ev.target.dataset.k;mark(SD,k,ev.target.checked);$('d-'+k).focus()};
 $('seg').onclick=ev=>{const n=+ev.target.dataset.n;if(n){S.prefs.min=n;pref();draw()}};
-$('lvl').onchange=ev=>{S.prefs.lvl=+ev.target.value;pref();draw()};$('mat').onchange=ev=>{S.prefs.mat=ev.target.value;seaSet=false;sea=rot();pref();draw()};$('load').onchange=ev=>{S.prefs.load=ev.target.value;pref();draw()};$('sea').onchange=ev=>{sea=ev.target.value;seaSet=true;draw()};
+$('lvl').onchange=ev=>{S.prefs.lvl=+ev.target.value;pref();draw()};$('mat').onchange=ev=>{S.prefs.mat=ev.target.value;seaSet=false;sea=rot();pref();draw()};$('warm').onchange=ev=>{S.prefs.warm=ev.target.checked;pref();draw()};$('load').onchange=ev=>{S.prefs.load=ev.target.value;pref();draw()};$('sea').onchange=ev=>{sea=ev.target.value;seaSet=true;draw()};
 $('wp').onclick=()=>{W--;cal()};$('wn').onclick=()=>{if(W)W++;cal()};
 document.querySelector('nav').onclick=ev=>{const m=ev.target.dataset.m;if(m){M=m;if(!seaSet)sea=null;draw()}};
 $('snd').onchange=ev=>{S.prefs.snd=ev.target.checked;pref()};
