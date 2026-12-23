@@ -12,9 +12,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kiwi">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="/kiwi/manifest.webmanifest">
-<link rel="apple-touch-icon" href="/kiwi/icon-180.png">
-<link rel="icon" type="image/png" href="/kiwi/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <style>:root{color-scheme:light}img{max-width:100%}[hidden]{display:none!important}</style>
 <style>
 /* =========================================================================
@@ -4179,7 +4179,7 @@ main {
     subscribe(() => render());
     ensureMenu(current);
     render();
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/kiwi/sw.js", { scope: "/kiwi/" }).catch(() => {});
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   }
   boot();
 })();

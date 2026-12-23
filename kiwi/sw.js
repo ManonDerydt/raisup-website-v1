@@ -1,6 +1,7 @@
-// Réseau d'abord, copie locale hors connexion. Ne concerne que /kiwi/.
+// Réseau d'abord, copie locale hors connexion. Ne concerne que le dossier de l'application.
 const CACHE = 'kiwi-v1';
-const FICHIERS = ['/kiwi/', '/kiwi/manifest.webmanifest', '/kiwi/icon-180.png', '/kiwi/icon-192.png', '/kiwi/icon-512.png'];
+const BASE = new URL('./', self.location).href;
+const FICHIERS = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
@@ -15,9 +16,8 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin || !url.pathname.startsWith('/kiwi')) return;
-  const cle = e.request.mode === 'navigate' ? '/kiwi/' : e.request;
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(BASE)) return;
+  const cle = e.request.mode === 'navigate' ? BASE : e.request;
   e.respondWith(
     fetch(e.request)
       .then((r) => {
