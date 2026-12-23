@@ -2,6 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <title>Rituel visage</title>
 <meta name="claude:search" content="Application bien-être en français : rituels guidés matin et soir de massage du visage et de stomach vacuum, un programme court pour les sillons nasogéniens, et des séances de muscu de 10, 30 ou 60 minutes avec haltères (séries, repos, suivi des charges) ou sans matériel. On suit des gestes animés avec minuteur, sons et voix, et un calendrier mensuel montre les soins et la muscu faits. L’onglet Suivi compare des photos datées avec des notes de l’IA et trace poids et mesures. Fond corail, prune ou framboise. Aussi : yoga du visage, automassage, routine beauté.">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&display=swap">
 <style>
@@ -450,8 +451,17 @@ cface:{z:'corps',n:'Corps de face',v:BV,d:()=>BODY(0),c:['Tenue de sport ajusté
 cprofil:{z:'corps',n:'Corps de profil',v:BV,d:()=>FIG+man(EX.res,st(0)),c:['Tournez-vous d’un quart de tour, toujours du même côté.','Regardez devant vous, bras le long du corps.','Ne rentrez pas le ventre : la comparaison serait faussée.']},
 cdos:{z:'corps',n:'Corps de dos',v:BV,d:()=>BODY(1),c:['Tournez le dos au téléphone, tête droite.','Bras légèrement écartés, épaules basses.','Utilisez le minuteur de 10 secondes.']}};
 const psvg=(k,l)=>`<svg viewBox="${PO[k].v}" ${l?`role="img" aria-label="Pose : ${PO[k].n}"`:'aria-hidden="true"'}>${PO[k].d()}</svg>`;
-const mine=k=>SV.ph.filter(x=>x.pose===k).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:a.ts-b.ts),src=x=>'/_blob/'+encodeURIComponent(x.asset);
+const mine=k=>SV.ph.filter(x=>x.pose===k).sort((a,b)=>a.day<b.day?-1:a.day>b.day?1:a.ts-b.ts),src=x=>URLS[x.asset]||'/_blob/'+encodeURIComponent(x.asset);
 let assets=null,ask=null,askImg=false;
+// hors de Claude : photos dans IndexedDB, fiches dans localStorage, sur cet appareil seulement
+const LOC=!window.claude,URLS={};
+if(LOC)(async()=>{try{
+ const D=await new Promise((ok,ko)=>{const q=indexedDB.open('rituel-photos',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>ok(q.result);q.onerror=ko});
+ const tx=(m,f)=>new Promise((ok,ko)=>{const t=D.transaction('f',m),q=f(t.objectStore('f'));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=ko}),docs=JSON.parse(localStorage.getItem('rituel-docs')||'{}'),keep=()=>localStorage.setItem('rituel-docs',JSON.stringify(docs));
+ for(const [id,v] of Object.entries(docs))if(id.startsWith('ph-')){const b=await tx('readonly',o=>o.get(v.asset));if(b){URLS[v.asset]=URL.createObjectURL(b);SV.ph.push({id,...v})}}
+ assets={upload:async b=>{const id='l'+Date.now();await tx('readwrite',o=>o.put(b,id));URLS[id]=URL.createObjectURL(b);return {id}},delete:async id=>{await tx('readwrite',o=>o.delete(id));delete URLS[id]}};
+ col={doc:id=>({set:async v=>{docs[id]=v;keep()},delete:async()=>{delete docs[id];keep()}})};SV.ok=true;navigator.storage?.persist?.();
+}catch{}if(M==='suivi'&&!P)suivi()})();
 (async()=>{try{assets=await claude.use('assets')}catch{}if(M==='suivi'&&!P)suivi()})();
 (async()=>{try{ask=await claude.use('sample');askImg=!!(await ask?.limits())?.images}catch{}if(M==='suivi'&&!P)notes()})();
 function suivi(){
@@ -461,7 +471,7 @@ function suivi(){
  document.querySelectorAll('#zone button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===SV.z));
  $('poses').innerHTML=Object.keys(PO).filter(k=>PO[k].z===SV.z).map(k=>`<button data-p="${k}" aria-pressed="${k===SV.p}">${psvg(k)}${PO[k].n}<br><small>${mine(k).length||'aucune'} photo${mine(k).length>1?'s':''}</small></button>`).join('');
  const o=PO[SV.p],no=!assets||!SV.ok;
- $('guide').innerHTML=psvg(SV.p,1)+`<div><h2>${o.n}</h2><ol>${o.c.map(x=>`<li>${x}</li>`).join('')}<li>Face à une fenêtre, sans flash, sans filtre${SV.z==='visage'?', peau nue et cheveux attachés':''}.</li></ol><div class="btns"><button class="go" id="tk" ${no?'disabled':''}>Prendre la photo</button><button class="x2" id="gl" ${no?'disabled':''}>Choisir une photo</button></div><p class="note" id="gm">${no?'Connexion à votre espace photo en cours. Si ce message reste, ouvrez l’application depuis votre compte Claude.':'Vos photos sont rangées dans votre espace privé. Pour qu’elles le restent, ne partagez pas cette application.'}</p></div>`;
+ $('guide').innerHTML=psvg(SV.p,1)+`<div><h2>${o.n}</h2><ol>${o.c.map(x=>`<li>${x}</li>`).join('')}<li>Face à une fenêtre, sans flash, sans filtre${SV.z==='visage'?', peau nue et cheveux attachés':''}.</li></ol><div class="btns"><button class="go" id="tk" ${no?'disabled':''}>Prendre la photo</button><button class="x2" id="gl" ${no?'disabled':''}>Choisir une photo</button></div><p class="note" id="gm">${no?'Connexion à votre espace photo en cours. Si ce message reste, ouvrez l’application depuis votre compte Claude.':LOC?'Vos photos restent sur cet appareil, dans ce navigateur. Elles disparaissent si vous effacez ses données de navigation.':'Vos photos sont rangées dans votre espace privé. Pour qu’elles le restent, ne partagez pas cette application.'}</p></div>`;
  pair();meas();
 }
 function pair(){
@@ -555,7 +565,7 @@ $('mf').oninput=ev=>{if(ev.target.id==='m-day'){dirty=false;fill()}else dirty=tr
 $('ms').onclick=()=>{const d=$('m-day').value,o={ts:Date.now()};if(!/^\d{4}-\d\d-\d\d$/.test(d)||d>key(new Date()))return $('mm').textContent='Choisissez une date, aujourd’hui au plus tard.';
  for(const [k,n,u,lo,hi] of F){const t=$('m-'+k).value.trim().replace(',','.');if(!t)continue;const v=+t;if(!(v>=lo&&v<=hi)){$('mm').textContent=`${n} : entrez un nombre entre ${lo} et ${hi}.`;$('m-'+k).focus();return}o[k]=v}
  if(Object.keys(o).length<2&&!S.me[d])return $('mm').textContent='Entrez au moins une mesure.';
- S.me[d]=o;dirty=false;save('me-'+d);meas();$('mm').textContent=`Mesures du ${dl(d)} enregistrées${col?'':' sur cet appareil'}.`};
+ S.me[d]=o;dirty=false;save('me-'+d);meas();$('mm').textContent=`Mesures du ${dl(d)} enregistrées${first?' sur cet appareil':''}.`};
 const series=k=>{if(EX[k])return loads(k);if(k==='min'){const o={};for(const d in S.days)if(S.days[d].muscu>0){const [y,m,j]=d.split('-').map(Number),t=new Date(y,m-1,j);t.setDate(t.getDate()-(t.getDay()+6)%7);const w=key(t);o[w]=(o[w]||0)+(+S.days[d].min||0)}return Object.entries(o).sort()}return Object.keys(S.me).filter(d=>S.me[d][k]!=null).sort().map(d=>[d,S.me[d][k]])};
 let CK='poids';const nf=v=>v.toLocaleString('fr-FR',{maximumFractionDigits:1});
 function meas(){
